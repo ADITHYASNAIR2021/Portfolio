@@ -1,85 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Space_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { profile, siteUrl } from "@/content/story";
 import "./globals.css";
 
 const body = localFont({
   variable: "--font-body",
-  src: [
-    { path: "../fonts/Satoshi-Variable.woff2", weight: "300 900", style: "normal" },
-    { path: "../fonts/Satoshi-VariableItalic.woff2", weight: "300 900", style: "italic" },
-  ],
+  src: "../fonts/Satoshi-Variable.woff2",
+  weight: "300 900",
   display: "swap",
 });
-
-const display = localFont({
-  variable: "--font-display",
-  src: [{ path: "../fonts/ClashDisplay-Variable.woff2", weight: "200 700", style: "normal" }],
+const heading = localFont({
+  variable: "--font-heading",
+  src: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2",
+  weight: "100 900",
   display: "swap",
 });
-
-const code = Space_Mono({
-  variable: "--font-code",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const script = localFont({
+  variable: "--font-script",
+  src: "../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
+  weight: "400 700",
   display: "swap",
 });
-
-const serif = Fraunces({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  axes: ["SOFT", "WONK", "opsz"],
+const malayalam = localFont({
+  variable: "--font-malayalam",
+  src: "../../node_modules/@fontsource-variable/noto-sans-malayalam/files/noto-sans-malayalam-malayalam-wght-normal.woff2",
+  weight: "100 900",
   display: "swap",
+  preload: false,
 });
-
-export const viewport: Viewport = {
-  themeColor: "#080d16",
-  colorScheme: "dark",
-};
-
+const title = profile.name + " | " + profile.role;
+export const viewport: Viewport = { themeColor: "#d7ebf4", colorScheme: "light" };
 export const metadata: Metadata = {
-  metadataBase: new URL("https://adithyasnair.vercel.app"),
-  title: {
-    default: "Adithya S Nair - AI Engineer & Researcher",
-    template: "%s | Adithya S Nair",
-  },
-  description:
-    "Adithya S Nair is a full-stack AI engineer and researcher from Kerala. Explore his medical AI work, software projects, SPARE research, and community contributions.",
-  keywords: [
-    "Adithya S Nair",
-    "Adithya Nair",
-    "Adithya",
-    "AI Engineer",
-    "AI Engineer India",
-    "AI Engineer Kerala",
-    "AI Researcher",
-    "Agentic AI",
-    "AI Agent Memory",
-    "RAG Engineer",
-    "LLM Evaluation",
-    "FastAPI",
-    "Next.js",
-    "CodrantLabs",
-    "Kerala",
-  ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Adithya S Nair - AI Engineer & Researcher",
-    description: "Medical AI, software, research, and community. A few chapters from Adithya’s work so far.",
-    url: "/",
-    siteName: "Adithya S Nair",
-    locale: "en_IN",
-    type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Adithya S Nair - AI Engineer and Researcher" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Adithya S Nair - AI Engineer & Researcher",
-    description: "Full-stack AI engineer, researcher, and community person. From Kottayam, Kerala.",
-    images: ["/opengraph-image"],
-  },
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: "%s | " + profile.name },
+  description: profile.description,
   robots: {
     index: true,
     follow: true,
@@ -87,102 +41,63 @@ export const metadata: Metadata = {
     "max-snippet": -1,
     "max-video-preview": -1,
   },
-  category: "technology",
-  authors: [{ name: "Adithya S Nair", url: "https://adithyasnair.vercel.app" }],
-  creator: "Adithya S Nair",
-  verification: {
-    google: "XY2vsY-mUzFjv9oOW52A2wv7BzsKVXxAIZABVJxDqdI",
-  },
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  verification: { google: "XY2vsY-mUzFjv9oOW52A2wv7BzsKVXxAIZABVJxDqdI" },
 };
-
-const siteUrl = "https://adithyasnair.vercel.app";
-
-const siteSchema = {
+const graph = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${siteUrl}/#person`,
-      name: "Adithya S Nair",
-      alternateName: ["Adithya Nair", "Adithya S. Nair", "Adithya"],
-      url: siteUrl,
-      jobTitle: "Full-stack AI Engineer and Researcher",
-      description:
-        "AI engineer and researcher building production LLM, RAG, agentic, and full-stack systems.",
-      email: "mailto:adithyasnair2021@gmail.com",
+      "@id": siteUrl + "/#person",
+      name: profile.name,
+      url: siteUrl + "/",
+      image: siteUrl + profile.image,
+      jobTitle: "AI/ML Engineer",
+      description: profile.description,
+      email: "mailto:" + profile.email,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kottayam",
         addressRegion: "Kerala",
         addressCountry: "IN",
       },
-      nationality: { "@type": "Country", name: "India" },
-      knowsLanguage: ["English", "Malayalam", "Hindi"],
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Amrita Vishwa Vidyapeetham",
-      },
-      affiliation: { "@id": "https://codrantlabs.in/#organization" },
-      hasOccupation: { "@type": "Occupation", name: "AI Consultant" },
-      hasCredential: [
-        {
-          "@type": "EducationalOccupationalCredential",
-          name: "BTech in Computer Science, AI and Machine Learning",
-          recognizedBy: { "@type": "CollegeOrUniversity", name: "Amrita Vishwa Vidyapeetham" },
-        },
-      ],
-      sameAs: [
-        "https://github.com/ADITHYASNAIR2021",
-        "https://linkedin.com/in/adithya-s-nair",
-        "https://huggingface.co/AdithyaSNair",
-      ],
+      knowsLanguage: ["Malayalam", "English", "Hindi"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Amrita Vishwa Vidyapeetham" },
+      sameAs: [profile.github, profile.linkedin, profile.huggingface],
       knowsAbout: [
-        "Large language models",
+        "Medical image analysis",
         "Retrieval-augmented generation",
-        "AI evaluation",
-        "Agentic AI",
-        "Agent memory",
-        "FastAPI",
-        "Next.js",
+        "Large language models",
+        "Computational pathology",
+        "AI agent evaluation",
       ],
     },
     {
       "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "Adithya S Nair - AI Engineer & Researcher",
-      description:
-        "Portfolio, case studies, research, and field notes by Adithya S Nair, AI engineer and researcher in Kerala, India.",
-      publisher: { "@id": `${siteUrl}/#person` },
-      inLanguage: "en",
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://codrantlabs.in/#organization",
-      name: "CodrantLabs",
-      url: "https://codrantlabs.in",
-      description:
-        "Product and AI engineering studio in Kerala, India. Adithya S Nair contributes as an AI Consultant on technical scoping, architecture, and delivery workflows.",
-      areaServed: "Worldwide",
-      address: {
-        "@type": "PostalAddress",
-        addressRegion: "Kerala",
-        addressCountry: "IN",
-      },
+      "@id": siteUrl + "/#website",
+      url: siteUrl + "/",
+      name: profile.name,
+      publisher: { "@id": siteUrl + "/#person" },
+      inLanguage: "en-IN",
     },
   ],
 };
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable} ${code.variable} ${serif.variable}`}>
-      <head>
+    <html
+      lang="en-IN"
+      className={[body.variable, heading.variable, script.variable, malayalam.variable].join(" ")}
+      data-scroll-behavior="smooth"
+    >
+      <body id="top">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
         />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }

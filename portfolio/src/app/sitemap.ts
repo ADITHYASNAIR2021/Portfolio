@@ -1,30 +1,24 @@
 import type { MetadataRoute } from "next";
-import { latestPost, posts } from "@/content/blog";
-
-const baseUrl = "https://adithyasnair.vercel.app";
+import { posts } from "@/content/blog";
+import { profile, projects, siteUrl, updated } from "@/content/story";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: baseUrl,
-      lastModified: "2026-11-13",
-      changeFrequency: "monthly",
-      priority: 1,
-      images: [`${baseUrl}/images/adithya-headshot-v4.webp`],
+      url: siteUrl + "/",
+      lastModified: updated,
+      images: [siteUrl + profile.image, siteUrl + "/images/adithya-avatar.webp"],
     },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: latestPost.published,
-      changeFrequency: "weekly",
-      priority: 0.8,
-      images: [`${baseUrl}${latestPost.image}`],
-    },
-    ...posts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.published,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-      images: [`${baseUrl}${post.image}`],
+    ...projects.map((p) => ({
+      url: siteUrl + "/work/" + p.slug,
+      lastModified: updated,
+      images: [siteUrl + "/images/" + p.slug + ".webp", ...(p.preview ? [siteUrl + p.preview] : [])],
+    })),
+    { url: siteUrl + "/blog", lastModified: updated },
+    ...posts.map((p) => ({
+      url: siteUrl + "/blog/" + p.slug,
+      lastModified: updated,
+      images: [siteUrl + p.image],
     })),
   ];
 }

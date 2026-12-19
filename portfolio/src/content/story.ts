@@ -1,280 +1,188 @@
+export const siteUrl = "https://adithyasnair.vercel.app";
+export const updated = "2026-12-19";
 export const profile = {
   name: "Adithya S Nair",
-  role: "Full-stack AI engineer & researcher",
-  summary:
-    "I’m a full-stack AI engineer from Kottayam, Kerala. At Doctreen, I spent a year and a half working on medical AI: LLM pipelines, DICOM imaging, evaluation, and the services around them. I also consult on AI and product engineering at CodrantLabs. These days, I’m pursuing an MTech in AI & ML at Amrita, with a growing interest in computational pathology and agentic systems.",
-  location: "Kottayam, Kerala, India",
+  role: "AI/ML Engineer & Researcher",
+  description:
+    "Adithya S Nair is an AI/ML engineer in Kerala, India. Explore his work on medical imaging at Doctreen, textbook retrieval in VidyaPath and SPARE research.",
   email: "adithyasnair2021@gmail.com",
-  phone: "+91 81368 59455",
   github: "https://github.com/ADITHYASNAIR2021",
-  linkedin: "https://linkedin.com/in/adithya-s-nair",
+  linkedin: "https://www.linkedin.com/in/adithya-s-nair",
   huggingface: "https://huggingface.co/AdithyaSNair",
   resume: "/Adithya_S_Nair_Resume.pdf",
+  image: "/images/adithya-headshot-v4.webp",
 };
 
-export const studio = {
-  name: "CodrantLabs",
-  url: "https://codrantlabs.in",
-  domain: "codrantlabs.in",
-  description: "Product and AI engineering studio. Adithya contributes as an AI Consultant, working on technical scoping, architecture, and delivery workflows.",
-};
-
-export const proofPoints = [
-  { value: "~40%", label: "less LLM token usage", context: "Internal serialisation tooling · Doctreen" },
-  { value: "10+", label: "imaging modalities", context: "DICOM vision pipelines · Doctreen" },
-  { value: "98%", label: "fewer trainable parameters", context: "LoRA adaptation · SPARE" },
-  { value: "200+", label: "ACM community members", context: "Chapter leadership · Amritapuri" },
-];
-
-export type CaseStudy = {
-  index: string;
-  kind: string;
-  title: string;
-  subtitle: string;
-  period: string;
-  role: string;
-  status: string;
-  thesis: string;
-  response: string;
-  note: string;
-  tech: string[];
-  href?: string;
-  image?: string;
-  imageAlt?: string;
-  accent: "tomato" | "cobalt" | "lime";
-};
-
-export const caseStudies: CaseStudy[] = [
+export const projects = [
   {
-    index: "01",
-    kind: "Restaurant operations",
-    title: "Malabar Coast",
-    subtitle: "From the menu to the kitchen.",
-    period: "Via CodrantLabs",
-    role: "Full-stack development",
-    status: "Live website",
-    thesis: "An ordering and operations platform for a UK restaurant, bringing the customer-facing website and the restaurant’s daily workflows together.",
-    response: "Worked on online ordering with Stripe, table reservations, a role-based admin portal with real-time order updates, Sanity CMS, and technical SEO.",
-    note: "The work extends past the order button: payments, reservations, and the team handling the orders all need their own place in the system.",
-    tech: ["TypeScript", "PostgreSQL", "Stripe", "Sanity CMS", "Technical SEO"],
-    href: "https://www.malabarcoast.co.uk/",
-    image: "/images/malabar-coast-preview.png",
-    imageAlt: "Malabar Coast’s live restaurant website, with its coastal cuisine introduction and menu and booking links",
-    accent: "lime",
+    slug: "vidyapath",
+    name: "VidyaPath",
+    category: "Education · Web app",
+    period: "April 2026 – present",
+    summary:
+      "An AI study companion for CBSE Classes 10 and 12 that checks answers against textbooks and past papers.",
+    url: "https://sreyas-vidyapath.vercel.app/",
+    preview: "/images/vidyapath-preview.png",
+    alt: "VidyaPath’s chapter notes, formula hub and board exam practice for Classes 10 and 12",
+    stack: "Next.js, TypeScript, BM25, multilingual E5, Upstash Redis",
+    intro:
+      "When a student asks a question about a chapter, the tutor needs to know which class they’re in, which textbook they’re reading and where the answer came from. I built VidyaPath around those three details.",
+    notes: [
+      [
+        "Finding the right chapter",
+        "I extract passages from approved textbooks and exam papers ahead of time, map them to the syllabus and ship compressed indexes with the app. A question starts a BM25 search within the student’s class, subject and chapter.",
+      ],
+      [
+        "Checking the evidence",
+        "The optional multilingual E5 service can find related passages even when the wording changes. I check that it’s searching the same textbook version and look up the returned IDs in VidyaPath’s own copy. If the service goes down, keyword search still works.",
+      ],
+      [
+        "From an answer to a study plan",
+        "I route tutoring, flashcards, quizzes and paper evaluation to different models. The app checks citations and output structure, then asks for a correction or tries another model if a check fails. A provider allowlist limits where student data can go, and Redis tracks a daily token budget.",
+      ],
+      [
+        "Revising offline",
+        "Students can open the study materials without an account. Once they install the app, they can revisit pages they’ve already opened even when they lose their connection.",
+      ],
+    ],
   },
   {
-    index: "02",
-    kind: "Education platform",
-    title: "Vidyapath",
-    subtitle: "A school day has more than one point of view.",
-    period: "Apr 2026 — present",
-    role: "Full-stack development · AI integration",
-    status: "In development · public study tools live",
-    thesis: "A multi-school LMS for CBSE Classes 10 and 12, with separate workflows for teachers, students, parents, and administrators.",
-    response: "Built assignments, grading, attendance, gradebooks, and timetables; added Groq/Gemini routing for assignment generation and question banking, plus role-based authentication and school provisioning on Supabase.",
-    note: "Four portals, one shared school context. Permissions and structured learning material are as much a part of the work as the AI integration.",
-    tech: ["Next.js", "Supabase", "Groq + Gemini", "RAG", "Zustand"],
-    href: "https://sreyas-vidyapath.vercel.app/",
-    image: "/images/vidyapath-preview.png",
-    imageAlt: "Vidyapath’s public CBSE study toolkit, with Class 10 and Class 12 resources and board exam practice",
-    accent: "cobalt",
+    slug: "malabar-coast",
+    name: "Malabar Coast",
+    category: "Hospitality · Web platform",
+    period: "June 2026 · CodrantLabs",
+    summary: "Online ordering, table bookings and a live order dashboard for a restaurant in Scotland.",
+    url: "https://www.malabarcoast.co.uk/",
+    preview: "/images/malabar-coast-preview.png",
+    alt: "The Malabar Coast website with its menu, ordering and table reservation options",
+    stack: "TypeScript, PostgreSQL, Stripe, Sanity CMS",
+    intro:
+      "The same restaurant has to serve two very different people online. A customer wants to order dinner. Someone on the team needs to see that order come in while they’re already looking after a room full of guests.",
+    notes: [
+      [
+        "Ordering and reservations",
+        "Through my consulting work at CodrantLabs, I worked on the restaurant’s online ordering flow, Stripe payments and table reservations. A guest can browse the menu and decide whether to order or book a table.",
+      ],
+      [
+        "After checkout",
+        "I worked on a role-based admin portal where the restaurant team receives order updates in real time. That gave staff a place to handle orders separately from the public website.",
+      ],
+      [
+        "Keeping the site current",
+        "My work also covered Sanity CMS and technical SEO. The restaurant can maintain site content through the CMS while customers find the public pages through search.",
+      ],
+    ],
   },
   {
-    index: "03",
-    kind: "Agriculture · Android",
-    title: "Mitti Mitra",
-    subtitle: "A soil photo. A more useful next step.",
-    period: "Dec 2025 — Mar 2026",
-    role: "Android development · Multi-model AI pipeline",
-    status: "Prototype",
-    thesis: "A native Android app that uses a soil photo, vision models, and external data to suggest soil types and crop guidance for Indian farmers.",
-    response: "Combined Gemini vision, Hugging Face image models, Groq responses, and external APIs. Added local storage so past scans and results remain accessible without a steady internet connection.",
-    note: "The offline part is deliberately practical: saved results stay available. New AI analysis still depends on the connected services.",
-    tech: ["Android Studio", "Gemini Vision", "Hugging Face", "Groq", "API integration"],
-    accent: "tomato",
+    slug: "mitti-mitra",
+    name: "Mitti Mitra",
+    category: "Agriculture · Android",
+    period: "December 2025 – March 2026",
+    summary:
+      "An Android prototype that turns a soil photo into crop suggestions and saves past scans offline.",
+    stack: "Android Studio, Gemini Vision, Hugging Face Transformers, Groq",
+    intro:
+      "A farmer standing in a field may have a camera and an unreliable data connection. I built Mitti Mitra so the results of an earlier scan are still there when the connection drops.",
+    notes: [
+      [
+        "Starting with a photo",
+        "The native Android app sends a photo for analysis. I used Gemini vision models to identify visible soil and plant features, alongside pretrained image models from Hugging Face.",
+      ],
+      [
+        "Making the result useful",
+        "I combined the model predictions with data from external APIs and used an LLM through Groq to explain likely soil types and suggest crops. A photo gives a visual estimate. It can’t measure nutrient levels the way a soil test can.",
+      ],
+      [
+        "What stays on the phone",
+        "New analysis needs a connection. I saved past scans and their results on the device so a farmer can look back at earlier suggestions without repeating the request.",
+      ],
+    ],
   },
 ];
 
 export const research = {
   title: "SPARE",
   fullTitle: "Single-view Parameter-efficient Adapter for Radiology Reporting",
-  status: "Accepted · PCCDA 2026 · Springer",
-  description: "Can a chest X-ray reporting model fit a smaller compute budget? SPARE connects RAD-DINO to BioGPT through a semantic alignment adapter, using a single frontal view and LoRA fine-tuning.",
-  results: [
-    { value: "98%", label: "fewer trainable parameters with LoRA" },
-    { value: "79.0", label: "BERTScore F1 on MIMIC-CXR" },
-    { value: "0.8%", label: "of the training data used" },
-  ],
-  note: "In this evaluation, the model reached 93.6% of MAIRA-2’s BERTScore. Results are from the MIMIC-CXR report-generation benchmark.",
+  status: "Accepted at PCCDA 2026 (Springer)",
+  summary:
+    "We connected a RAD-DINO image encoder to BioGPT to generate reports from a single frontal chest X-ray. With LoRA and a small alignment adapter, we trained 4.1 million parameters, 98% fewer than full fine-tuning.",
+  result:
+    "Training took eight hours on one 40 GB A100. Using 0.8% of the MIMIC-CXR training data, SPARE scored 79.0 BERTScore F1, or 93.6% of MAIRA-2’s score in this comparison.",
 };
-
-export const smallerBuilds = [
-  {
-    year: "2025",
-    title: "Namude Yatra",
-    description: "A travel planner where coordinated agents build day-by-day itineraries, with maps and a chat interface for changing the plan.",
-    tags: ["LangChain", "Pydeck", "Streamlit"],
-  },
-  {
-    year: "2024",
-    title: "OptiHire",
-    description: "Resume gap analysis, tailored cover letters, and application tracking in one place.",
-    tags: ["NLP", "LLMs", "Streamlit"],
-  },
-  {
-    year: "2024",
-    title: "Inventory Optimisation",
-    description: "A DQN agent learning when and how much to reorder. Compared against an (s,S) policy on simulated demand, with lower costs and fewer stockouts across test scenarios.",
-    tags: ["Python", "DQN", "Reinforcement learning"],
-  },
-];
 
 export const experience = [
   {
     period: "Jun 2026",
     role: "AI Consultant",
     company: "CodrantLabs",
-    location: "Technical consulting · Self-initiated project",
-    note: "Helped shape the technical and delivery side of a product and AI engineering studio.",
-    highlights: [
-      "Contributed to fixed-scope project scoping and pricing, the initial tech stack, and delivery workflows.",
-      "Worked on Malabar Coast’s ordering, reservations, admin operations, CMS, and technical SEO.",
-    ],
+    url: "https://codrantlabs.in/",
+    note: "I worked on technical scoping and delivery for Malabar Coast, from Stripe payments and reservations to the restaurant team’s live order dashboard.",
   },
   {
-    period: "Jun 2025 — May 2026",
+    period: "Jun 2025 – May 2026",
     role: "AI Engineer",
     company: "Doctreen",
-    location: "Montpellier, France · Remote",
-    note: "Built and maintained AI features for a medical report-generation platform.",
-    highlights: [
-      "Integrated OpenAI, Nebius, and OVH APIs with RAG and prompt-engineering workflows.",
-      "Designed DICOM vision pipelines across 10+ imaging modalities and evaluated them against radiologist-derived ground truth.",
-      "Implemented a serialisation format that reduced LLM token usage by nearly 40%.",
-      "Acted as Product Manager for proof-of-concept work: market research, user feedback, and PRDs.",
-    ],
+    url: "https://www.doctreen.com/",
+    note: "I built medical reporting services with FastAPI and Docker, and DICOM pipelines for 10+ imaging modalities. The imaging pipelines reached over 85% accuracy against radiologist-derived labels. A new serialisation format cut LLM token use by nearly 40%. I also acted as product manager on proof-of-concept work.",
   },
   {
-    period: "Jan — Jun 2025",
+    period: "Jan – Jun 2025",
     role: "AI Research Intern",
     company: "Doctreen",
-    location: "Montpellier, France · Remote",
-    note: "Contributed to the early development of the medical AI platform.",
-    highlights: [
-      "Implemented input validation and guardrails against prompt injection and adversarial inputs.",
-      "Built parallel multi-model benchmarks to evaluate LLM performance across pipeline stages.",
-    ],
+    url: "https://www.doctreen.com/",
+    note: "I built benchmarks that compared several models in parallel at each stage of a report. I also added input validation and guardrails against prompt injection.",
   },
 ];
 
-export const education = [
-  {
-    period: "Jul 2026 — present",
-    degree: "MTech · Computer Science",
-    focus: "Artificial Intelligence & Machine Learning",
-    school: "Amrita Vishwa Vidyapeetham · Amritapuri",
-    note: "Research interests: agentic AI, multi-agent systems, LLM architecture, computational pathology, and medical image analysis.",
-  },
-  {
-    period: "Sep 2021 — Aug 2025",
-    degree: "BTech · Computer Science",
-    focus: "Artificial Intelligence & Machine Learning · CGPA 8.48",
-    school: "Amrita Vishwa Vidyapeetham · Amritapuri",
-    note: "A computer science foundation in algorithms, databases, and operating systems, alongside machine learning, NLP, and computer vision.",
-  },
+export const smallerBuilds = [
+  ["2025", "Namude Yatra", "A multi-agent travel planner with maps and a chat for changing the itinerary."],
+  ["2024", "OptiHire", "A tool for comparing a résumé with a job description and tracking applications."],
+  [
+    "2024",
+    "Inventory optimisation",
+    "An experiment comparing a deep Q-network with a fixed reorder policy on simulated demand.",
+  ],
 ];
 
 export const skillGroups = [
-  {
-    code: "01",
-    label: "AI & research",
-    summary: "From medical imaging experiments to the evaluation of LLM workflows.",
-    skills: ["LLM integration & RAG", "LangGraph & multi-agent systems", "MCP & tool integration", "Evals & guardrails", "Vision-language models", "LoRA & PEFT", "PyTorch & Transformers", "FAISS & Chroma"],
-  },
-  {
-    code: "02",
-    label: "Engineering",
-    summary: "The APIs, interfaces, and data layers around a model or a product.",
-    skills: ["Python & FastAPI", "TypeScript & Node.js", "React & Next.js", "PostgreSQL & Supabase", "REST APIs", "Android Studio", "Tailwind CSS", "Stripe integration"],
-  },
-  {
-    code: "03",
-    label: "Tools & delivery",
-    summary: "Tools I use to test, ship, and keep track of the work.",
-    skills: ["Docker", "Git & GitHub Actions", "Vercel & AWS", "PyTest", "MLflow", "MongoDB & Firebase", "n8n automation", "Claude Code & Codex"],
-  },
-  {
-    code: "04",
-    label: "Product & people",
-    summary: "Experience from product work, consulting, and leading a student community.",
-    skills: ["Technical consulting", "Solution architecture", "Discovery & PRDs", "Project scoping & estimation", "Delivery management", "Technical SEO & GEO", "Mentoring", "Community leadership"],
-  },
+  [
+    "AI & research",
+    "PyTorch, Hugging Face, LoRA, RAG, LangGraph, MCP, FAISS, Chroma, vision-language models and LLM evaluation",
+  ],
+  [
+    "Engineering",
+    "Python, SQL, FastAPI, TypeScript, React, Next.js, Android Studio, PostgreSQL and Supabase",
+  ],
+  ["Delivery", "Docker, PyTest, GitHub Actions, MLflow, AWS, Vercel, Redis and n8n"],
+  [
+    "Product",
+    "Technical consulting, solution architecture, requirements, project estimation, mentoring and delivery management",
+  ],
 ];
 
-export const communityRoles = [
-  {
-    period: "2022 — present",
-    title: "ACM, Amritapuri",
-    role: "Mentor → Chairperson → Advisory Council",
-    note: "Led a 200+ member chapter as Chairperson for 1.5 years. Organised hackathons and workshops, mentored students in ML, and now serve on the Advisory Council.",
-    accent: "lime",
-  },
-  {
-    period: "Aug 2026",
-    title: "Beyond the Classroom",
-    role: "Resource person · LBSITW ACM-W launch",
-    note: "Spoke at the ACM-W chapter launch in Trivandrum with fellow ACM-Amrita members, covering applied AI/ML, product development, and career and learning roadmaps.",
-    accent: "cobalt",
-  },
-  {
-    period: "2022 — 2023",
-    title: "ICPC Regional Finals",
-    role: "Overall Coordinator",
-    note: "Coordinated participant management, logistics, and on-ground operations for the Asia West Regional Finals hosted on campus.",
-    accent: "coral",
-  },
-  {
-    period: "2023 — 2024",
-    title: "Vidyut & Decoding AI",
-    role: "Event operations · School outreach",
-    note: "Worked on accommodation and logistics for Vidyut. Through Decoding AI, introduced school students at Sreyas Public School, Kottayam, to AI fundamentals.",
-    accent: "lime",
-  },
-];
-
-export const languages = "Malayalam · native / English · professional / Hindi · working proficiency";
-
-export type FaqItem = { id: string; question: string; answer: string };
-
-export const faq: FaqItem[] = [
-  {
-    id: "faq-who-is-adithya",
-    question: "Who is Adithya S Nair?",
-    answer: "I’m a full-stack AI engineer and researcher from Kottayam, Kerala. My work spans medical AI at Doctreen, AI consulting at CodrantLabs, education software, and community leadership. I’m currently pursuing an MTech in AI & ML at Amrita.",
-  },
-  {
-    id: "faq-specialisation",
-    question: "What do you work on?",
-    answer: "LLM integration, RAG, evaluation, medical image analysis, and full-stack applications. I’m also exploring agentic systems and computational pathology through my MTech research. Python, FastAPI, PyTorch, and Next.js appear in a lot of my work.",
-  },
-  {
-    id: "faq-production-systems",
-    question: "Which projects can I look at?",
-    answer: "Malabar Coast is a live UK restaurant website and operations platform I worked on through CodrantLabs. Vidyapath’s public study tools are live, with its school-management platform in development. Mitti Mitra is an Android soil-guidance prototype.",
-  },
-  {
-    id: "faq-research",
-    question: "What is the status of SPARE?",
-    answer: "SPARE, Single-view Parameter-efficient Adapter for Radiology Reporting, is accepted at PCCDA 2026 (Springer). It connects RAD-DINO to BioGPT using an alignment adapter and LoRA, exploring chest X-ray report generation with limited compute and training data.",
-  },
+export const faq = [
   {
     id: "faq-availability",
-    question: "What kinds of opportunities are you open to?",
-    answer: "AI engineering, research collaborations, technical consulting, and product builds. If you have a project, a research question, or a role that connects with my work, email adithyasnair2021@gmail.com.",
+    question: "What can we work on together?",
+    answer:
+      "I’m open to AI engineering roles, consulting projects and research collaborations. I’m especially interested in medical imaging, retrieval systems and ways to evaluate AI agents.",
   },
   {
     id: "faq-location",
     question: "Where are you based?",
-    answer: "I’m from Kottayam, Kerala, and study at Amrita’s Amritapuri campus. I’ve worked remotely with the team at Doctreen in Montpellier, France, and am open to remote collaborations.",
+    answer:
+      "I’m from Kottayam, Kerala, India, and study at Amrita’s Amritapuri campus. I’ve worked remotely with Doctreen in Montpellier, France. I speak Malayalam, English and Hindi.",
+  },
+  {
+    id: "faq-production-systems",
+    question: "Which projects can I try?",
+    answer:
+      "VidyaPath’s CBSE study tools and the Malabar Coast restaurant website are public. Both project pages link to the live sites. Mitti Mitra is an Android prototype.",
+  },
+  {
+    id: "faq-research",
+    question: "Has the SPARE paper been published?",
+    answer:
+      "I co-authored SPARE, a paper on generating reports from a single chest X-ray. It’s been accepted at PCCDA 2026 (Springer). I don’t have a publication link to share yet.",
   },
 ];

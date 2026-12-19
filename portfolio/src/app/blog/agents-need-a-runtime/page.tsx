@@ -1,3 +1,4 @@
+import { updated } from "@/content/story";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,12 +40,11 @@ const articleSchema = {
   description: latestPost.description,
   image: `https://adithyasnair.vercel.app${latestPost.image}`,
   datePublished: `${latestPost.published}T09:00:00+05:30`,
-  dateModified: `${latestPost.published}T09:00:00+05:30`,
+  dateModified: updated,
   author: { "@id": "https://adithyasnair.vercel.app/#person" },
   publisher: { "@id": "https://adithyasnair.vercel.app/#person" },
   articleSection: "Agent Infrastructure",
   inLanguage: "en-IN",
-  wordCount: 1250,
   about: ["Durable AI agents", "Agent runtimes", "Human checkpoints", "AI evaluation"],
 };
 
@@ -76,7 +76,7 @@ export default function AgentRuntimeArticle() {
         </header>
 
         <figure className="article-cover">
-          <Image src={latestPost.image} alt={latestPost.imageAlt} fill priority sizes="(max-width: 767px) 92vw, 1440px" />
+          <Image src={latestPost.image} alt={latestPost.imageAlt} fill loading="eager" sizes="(max-width: 1150px) 90vw, 1024px" />
           <figcaption>A reliable agent can stop, resume, and explain what happened.</figcaption>
         </figure>
 

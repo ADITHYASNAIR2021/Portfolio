@@ -1,9 +1,8 @@
 export const featuredPost = {
   slug: "agent-memory-needs-evaluation",
   title: "Agent Memory Needs Evaluation, Not More Context",
-  shortTitle: "Memory is not a feature.",
   description:
-    "Why capable AI agents need selective memory, observable retrieval, and evaluation across the full task journey.",
+    "An agent remembers a preference. Then you change your mind. How do you test whether it uses the correction on the next task?",
   published: "2026-08-03",
   publishedLabel: "August 3, 2026",
   readingTime: "12 min read",
@@ -15,9 +14,8 @@ export const featuredPost = {
 export const latestPost = {
   slug: "agents-need-a-runtime",
   title: "Agents Need a Runtime, Not Just a Loop",
-  shortTitle: "Agents need a runtime.",
   description:
-    "Why durable state, resumable tasks, idempotent tools, human checkpoints, and evaluation are becoming the real architecture of agentic systems.",
+    "What happens if an agent crashes just after charging a card? A look at how to resume work without repeating a payment.",
   published: "2026-08-25",
   publishedLabel: "August 25, 2026",
   readingTime: "10 min read",

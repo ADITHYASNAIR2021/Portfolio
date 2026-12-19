@@ -1,3 +1,4 @@
+import { updated } from "@/content/story";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,12 +47,11 @@ const articleSchema = {
   description: featuredPost.description,
   image: `https://adithyasnair.vercel.app${featuredPost.image}`,
   datePublished: `${featuredPost.published}T09:00:00+05:30`,
-  dateModified: `${featuredPost.published}T09:00:00+05:30`,
+  dateModified: updated,
   author: { "@id": "https://adithyasnair.vercel.app/#person" },
   publisher: { "@id": "https://adithyasnair.vercel.app/#person" },
   articleSection: "Agentic AI",
   inLanguage: "en-IN",
-  wordCount: 1800,
   about: ["AI agent memory", "Context engineering", "AI agent evaluation"],
 };
 
@@ -97,7 +97,7 @@ export default function AgentMemoryArticle() {
         </header>
 
         <figure className="article-cover">
-          <Image src={featuredPost.image} alt={featuredPost.imageAlt} fill priority sizes="(max-width: 767px) 92vw, 1440px" />
+          <Image src={featuredPost.image} alt={featuredPost.imageAlt} fill loading="eager" sizes="(max-width: 1150px) 90vw, 1024px" />
           <figcaption>Memory as a managed path, not a larger box.</figcaption>
         </figure>
 

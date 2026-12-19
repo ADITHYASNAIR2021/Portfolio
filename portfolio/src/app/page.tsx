@@ -1,40 +1,73 @@
+import "./journey.css";
+import type { Metadata } from "next";
 import PortfolioExperience from "@/components/PortfolioExperience";
-import { faq } from "@/content/story";
+import { faq, profile, projects, research, siteUrl, updated } from "@/content/story";
 
+const title = profile.name + " | " + profile.role;
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description: profile.description,
+    siteName: profile.name,
+    url: "/",
+    type: "website",
+    locale: "en_IN",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    title,
+    description: profile.description,
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
+  },
+};
+const person = { "@id": siteUrl + "/#person" };
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": siteUrl + "/#profile",
+      url: siteUrl + "/",
+      name: title,
+      dateModified: updated,
+      mainEntity: person,
+      isPartOf: { "@id": siteUrl + "/#website" },
+      hasPart: projects.map((project) => ({
+        "@type": "WebPage",
+        url: siteUrl + "/work/" + project.slug,
+        name: project.name,
+        description: project.summary,
+      })),
+      mentions: {
+        "@type": "ScholarlyArticle",
+        "@id": siteUrl + "/#research",
+        name: research.title + ": " + research.fullTitle,
+        creativeWorkStatus: research.status,
+        author: person,
+        description: research.summary,
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": siteUrl + "/#faq",
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        "@id": siteUrl + "/#" + item.id,
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ],
+};
 export default function Home() {
-  const profilePageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": "https://adithyasnair.vercel.app/#profile",
-    url: "https://adithyasnair.vercel.app",
-    name: "Adithya S Nair - AI Engineer and Researcher",
-    dateModified: "2026-11-13",
-    mainEntity: { "@id": "https://adithyasnair.vercel.app/#person" },
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": "https://adithyasnair.vercel.app/#faq",
-    datePublished: "2026-08-03",
-    dateModified: "2026-11-13",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      "@id": `https://adithyasnair.vercel.app/#${item.id}`,
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
-
   return (
     <>
-      {[profilePageSchema, faqSchema].map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
-        />
-      ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
       <PortfolioExperience />
     </>
   );

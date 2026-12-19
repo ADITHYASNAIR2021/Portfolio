@@ -1,27 +1,7 @@
-import { ImageResponse } from "next/og";
-
-export const alt = "Adithya S Nair - AI Engineer and Researcher";
+import { socialImage } from "@/components/SocialImage";
+export const alt = "Adithya S Nair, AI/ML Engineer and Researcher in Kerala";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-export default function OpenGraphImage() {
-  return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", padding: "48px 54px", display: "flex", flexDirection: "column", justifyContent: "space-between", color: "#f4f1e8", background: "#080d16", fontFamily: "sans-serif", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", right: -120, top: 60, width: 430, height: 430, border: "2px solid rgba(111,140,255,0.38)", borderRadius: "50%", display: "flex" }} />
-        <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "monospace", fontSize: 15, letterSpacing: "0.1em", position: "relative" }}>
-          <span style={{ color: "#c9f45a" }}>AS/N / ADITHYA S NAIR</span><span>KOTTAYAM, KERALA</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", position: "relative" }}>
-          <span style={{ color: "#6f8cff", fontSize: 28, marginBottom: 14 }}>Adithya S Nair / AI engineer</span>
-          <strong style={{ maxWidth: 820, fontSize: 96, lineHeight: 1.05, letterSpacing: "-0.025em" }}>I like figuring things out.</strong>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: "monospace", fontSize: 14, letterSpacing: "0.07em", position: "relative" }}>
-          <span style={{ width: 14, height: 14, background: "#ff6a4d", transform: "rotate(45deg)" }} />
-          <span>ENGINEERING / RESEARCH / COMMUNITY</span>
-        </div>
-      </div>
-    ),
-    size,
-  );
+export default function Image() {
+  return socialImage();
 }
