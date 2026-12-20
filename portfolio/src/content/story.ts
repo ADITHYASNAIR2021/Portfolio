@@ -1,5 +1,5 @@
 export const siteUrl = "https://adithyasnair.vercel.app";
-export const updated = "2026-12-19";
+export const updated = "2026-12-20";
 export const profile = {
   name: "Adithya S Nair",
   role: "AI/ML Engineer & Researcher",
@@ -13,10 +13,32 @@ export const profile = {
   image: "/images/adithya-headshot-v4.webp",
 };
 
+export const college = {
+  name: "Amrita Vishwa Vidyapeetham",
+  location: "Amritapuri campus · Kollam, Kerala",
+  url: "https://www.amrita.edu/",
+  programme: "Computer Science with Artificial Intelligence and Machine Learning",
+  degrees: [
+    {
+      degree: "MTech",
+      period: "Jul 2026 – present",
+      detail:
+        "I’m exploring how AI agents make decisions and how computer vision can help analyse medical images and tissue samples.",
+    },
+    {
+      degree: "BTech",
+      period: "Sep 2021 – Aug 2025",
+      detail:
+        "I graduated with a CGPA of 8.48/10 after studying machine learning, natural language processing and computer vision.",
+    },
+  ],
+};
 export const projects = [
   {
     slug: "vidyapath",
     name: "VidyaPath",
+    logo: "vidyapath",
+    highlight: "Chapter retrieval · Verified citations · Offline revision",
     category: "Education · Web app",
     period: "April 2026 – present",
     summary:
@@ -29,6 +51,10 @@ export const projects = [
       "When a student asks a question about a chapter, the tutor needs to know which class they’re in, which textbook they’re reading and where the answer came from. I built VidyaPath around those three details.",
     notes: [
       [
+        "From a past paper to a revision plan",
+        "I wanted the same app to help a student before and after a mock exam. A student can practise with a past paper, get feedback on answers, then use targeted flashcards and quizzes to revisit a difficult chapter.",
+      ],
+      [
         "Finding the right chapter",
         "I extract passages from approved textbooks and exam papers ahead of time, map them to the syllabus and ship compressed indexes with the app. A question starts a BM25 search within the student’s class, subject and chapter.",
       ],
@@ -37,7 +63,7 @@ export const projects = [
         "The optional multilingual E5 service can find related passages even when the wording changes. I check that it’s searching the same textbook version and look up the returned IDs in VidyaPath’s own copy. If the service goes down, keyword search still works.",
       ],
       [
-        "From an answer to a study plan",
+        "Keeping the tutor within budget",
         "I route tutoring, flashcards, quizzes and paper evaluation to different models. The app checks citations and output structure, then asks for a correction or tries another model if a check fails. A provider allowlist limits where student data can go, and Redis tracks a daily token budget.",
       ],
       [
@@ -49,6 +75,8 @@ export const projects = [
   {
     slug: "malabar-coast",
     name: "Malabar Coast",
+    logo: "malabar-coast",
+    highlight: "Stripe checkout · Reservations · Live order dashboard",
     category: "Hospitality · Web platform",
     period: "June 2026 · CodrantLabs",
     summary: "Online ordering, table bookings and a live order dashboard for a restaurant in Scotland.",
@@ -64,6 +92,10 @@ export const projects = [
         "Through my consulting work at CodrantLabs, I worked on the restaurant’s online ordering flow, Stripe payments and table reservations. A guest can browse the menu and decide whether to order or book a table.",
       ],
       [
+        "From scoping to delivery",
+        "At CodrantLabs I worked on the technical scope as well as delivery. That meant planning how the public ordering site, the staff portal and the content the team manages in Sanity would fit together.",
+      ],
+      [
         "After checkout",
         "I worked on a role-based admin portal where the restaurant team receives order updates in real time. That gave staff a place to handle orders separately from the public website.",
       ],
@@ -76,6 +108,7 @@ export const projects = [
   {
     slug: "mitti-mitra",
     name: "Mitti Mitra",
+    highlight: "Photo analysis · Crop suggestions · Local scan history",
     category: "Agriculture · Android",
     period: "December 2025 – March 2026",
     summary:
@@ -86,11 +119,15 @@ export const projects = [
     notes: [
       [
         "Starting with a photo",
-        "The native Android app sends a photo for analysis. I used Gemini vision models to identify visible soil and plant features, alongside pretrained image models from Hugging Face.",
+        "The native Android app sends a photo for analysis. I wanted the first step to be as simple as taking a picture in the field.",
       ],
       [
         "Making the result useful",
-        "I combined the model predictions with data from external APIs and used an LLM through Groq to explain likely soil types and suggest crops. A photo gives a visual estimate. It can’t measure nutrient levels the way a soil test can.",
+        "The result pairs a likely soil type with crop suggestions. I kept the language tentative because a photo can’t measure nutrient levels the way a soil test can.",
+      ],
+      [
+        "Splitting the work across models",
+        "I used Gemini Vision to describe the visible soil and plants, pretrained models from Hugging Face for image analysis, and Groq to generate an explanation. That let me combine the visual predictions with data from other services before presenting a suggestion.",
       ],
       [
         "What stays on the phone",
@@ -115,22 +152,31 @@ export const experience = [
     period: "Jun 2026",
     role: "AI Consultant",
     company: "CodrantLabs",
+    logo: "codrantlabs",
     url: "https://codrantlabs.in/",
+    brief:
+      "I helped Malabar Coast in Scotland take bookings and payments online and built a live order dashboard for staff.",
     note: "I worked on technical scoping and delivery for Malabar Coast, from Stripe payments and reservations to the restaurant team’s live order dashboard.",
   },
   {
     period: "Jun 2025 – May 2026",
     role: "AI Engineer",
     company: "Doctreen",
+    logo: "doctreen",
     url: "https://www.doctreen.com/",
+    brief:
+      "I worked remotely with the Montpellier team on reporting across 10+ imaging modalities. A new data format cut token use by nearly 40%.",
     note: "I built medical reporting services with FastAPI and Docker, and DICOM pipelines for 10+ imaging modalities. The imaging pipelines reached over 85% accuracy against radiologist-derived labels. A new serialisation format cut LLM token use by nearly 40%. I also acted as product manager on proof-of-concept work.",
   },
   {
     period: "Jan – Jun 2025",
     role: "AI Research Intern",
     company: "Doctreen",
+    logo: "doctreen",
     url: "https://www.doctreen.com/",
-    note: "I built benchmarks that compared several models in parallel at each stage of a report. I also added input validation and guardrails against prompt injection.",
+    brief:
+      "I compared language models at each stage of radiology report generation and added input checks to the pipeline.",
+    note: "I compared language models in parallel at each stage of report generation to see where their answers diverged. I also added input validation and guardrails against prompt injection.",
   },
 ];
 

@@ -16,22 +16,20 @@ export function Arrow({ down = false }: { down?: boolean }) {
     </svg>
   );
 }
+// The lower stroke doubles as the crossbar of the A and a tilted orbit.
+export function Monogram() {
+  return (
+    <svg className="monogram" aria-hidden="true" viewBox="0 0 56 48" width="46" height="40" fill="none">
+      <path fill="currentColor" d="M5 43 25 4h7l7.1 15.3-7 4.1-4-9L15 43H5Zm29.3-14.9 7.1-4.3L51 43H40.8Z" />
+      <path fill="#ff6e31" d="M1 36.6C13 36 37 25.5 50.7 10.5 43 24 21.7 38.5 5 40.8Z" />
+      <circle cx="47" cy="10" r="4" fill="#ff6e31" />
+    </svg>
+  );
+}
 export function Brand() {
   return (
     <Link className="signature" href="/#top" aria-label="Adithya S Nair, home">
-      <svg
-        aria-hidden="true"
-        width="42"
-        height="38"
-        viewBox="0 0 48 40"
-        fill="none"
-        strokeLinecap="round"
-        strokeWidth="2.5"
-      >
-        <path fill="#e96d30" d="M10 24a14 14 0 0 1 28 0Z" />
-        <path stroke="#ce501d" d="M24 2v4M9 8l3 3M39 8l-3 3M2 20l4 1M46 20l-4 1" />
-        <path stroke="currentColor" d="M3 28q6-4 14 0t14 0 14 0M10 34q5-2 11 1t16-1" />
-      </svg>
+      <Monogram />
       Adithya
     </Link>
   );

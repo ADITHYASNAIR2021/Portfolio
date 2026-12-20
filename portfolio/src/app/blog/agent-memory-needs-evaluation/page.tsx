@@ -88,7 +88,7 @@ export default function AgentMemoryArticle() {
       <JournalHeader />
       <main className="article-main" id="main">
         <header className="article-hero page-grid">
-          <span className="article-kicker">Field note / 001</span>
+          <span className="article-kicker"><Link href="/blog">← All essays</Link> · Field note / 001</span>
           <h1>{featuredPost.title}</h1>
           <p className="article-deck">{featuredPost.description}</p>
           <div className="article-meta">

@@ -9,7 +9,7 @@ const links = [
   ["Research", "research"],
   ["About", "about"],
   ["Community", "community"],
-  ["Journal", "journal"],
+  ["Blog", "journal"],
 ];
 
 export function Navigation({ home = false }: { home?: boolean }) {
@@ -83,7 +83,25 @@ export function Navigation({ home = false }: { home?: boolean }) {
       <div className="wrap nav-bar">
         <Brand />
         <nav aria-label="Main">{items}</nav>
-        {contact}
+        <div className="nav-actions">
+          <a href="/creative" className="creative-link">
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="7.6" />
+              <ellipse cx="12" cy="12" rx="12" ry="3.6" transform="rotate(-34 12 12)" />
+            </svg>
+            Orbit
+          </a>
+          {contact}
+        </div>
         <button
           type="button"
           className="menu"

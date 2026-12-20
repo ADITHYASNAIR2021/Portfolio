@@ -71,17 +71,6 @@ export function startScroll(section: HTMLElement) {
     renderer?.draw(progress);
   }
   show(0);
-  // The static layout is taller on phones. Keep direct hash links aligned
-  // when switching over to the interactive stage.
-  const initial = document.getElementById(location.hash.slice(1));
-  if (
-    initial &&
-    initial.getBoundingClientRect().bottom > 0 &&
-    initial.getBoundingClientRect().top < window.innerHeight &&
-    window.scrollY > 0
-  ) {
-    smoother.scrollTo(initial, { immediate: true });
-  }
   const lazy = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return;

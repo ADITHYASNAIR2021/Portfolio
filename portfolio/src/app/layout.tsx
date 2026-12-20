@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { profile, siteUrl } from "@/content/story";
+import { college, profile, siteUrl } from "@/content/story";
 import "./globals.css";
 
 const body = localFont({
@@ -64,7 +64,7 @@ const graph = {
         addressCountry: "IN",
       },
       knowsLanguage: ["Malayalam", "English", "Hindi"],
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Amrita Vishwa Vidyapeetham" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: college.name, url: college.url },
       sameAs: [profile.github, profile.linkedin, profile.huggingface],
       knowsAbout: [
         "Medical image analysis",

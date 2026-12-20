@@ -67,7 +67,7 @@ export default function AgentRuntimeArticle() {
       <JournalHeader />
       <main className="article-main" id="main">
         <header className="article-hero page-grid">
-          <span className="article-kicker">Field note / 002</span>
+          <span className="article-kicker"><Link href="/blog">← All essays</Link> · Field note / 002</span>
           <h1>{latestPost.title}</h1>
           <p className="article-deck">{latestPost.description}</p>
           <div className="article-meta">

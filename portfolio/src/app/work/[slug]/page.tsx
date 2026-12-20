@@ -74,7 +74,19 @@ export default async function Project({ params }: Props) {
         <article>
           <header>
             <div>
-              <span className="label">{p.category}</span>
+              <span className="label role-with-logo">
+                {p.logo && (
+                  <Image
+                    unoptimized
+                    src={"/brands/" + p.logo + ".webp"}
+                    className={"org-mark " + p.logo}
+                    width={44}
+                    height={44}
+                    alt=""
+                  />
+                )}
+                {p.category}
+              </span>
               <h1>{p.name}</h1>
               <p>{p.summary}</p>
               <small>{p.period}</small>
@@ -94,6 +106,7 @@ export default async function Project({ params }: Props) {
             />
           </header>
           <div className="case-copy">
+            <div className="case-focus">{p.highlight}</div>
             <p className="lead">{p.intro}</p>
             {p.notes.map(([title, text]) => (
               <section key={title}>

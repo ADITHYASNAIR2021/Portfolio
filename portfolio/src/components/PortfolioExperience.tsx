@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { experience, faq, profile, projects, research, smallerBuilds } from "@/content/story";
+import { college, experience, faq, profile, projects, research, smallerBuilds } from "@/content/story";
 import { posts } from "@/content/blog";
 import { Arrow } from "./Icons";
 import { Navigation } from "./Navigation";
@@ -110,22 +110,45 @@ function Work() {
       </h2>
       <div className="project-grid">
         {projects.map((p) => (
-          <Link key={p.slug} className="project" href={"/work/" + p.slug}>
-            <div className="cover">
-              <Image
-                src={"/images/" + p.slug + ".webp"}
-                width={971}
-                height={531}
-                sizes="(max-width:700px) 92vw, (max-width:1400px) 30vw, 410px"
-                alt=""
-              />
+          <article key={p.slug} className="project">
+            <Link className="case-link" href={"/work/" + p.slug}>
+              <div className="cover">
+                <Image
+                  src={"/images/" + p.slug + ".webp"}
+                  width={971}
+                  height={531}
+                  sizes="(max-width:700px) 92vw, (max-width:1400px) 30vw, 410px"
+                  alt=""
+                />
+              </div>
+              <div className="project-title">
+                <h3>{p.name}</h3>
+                <Arrow />
+              </div>
+              <p>{p.summary}</p>
+            </Link>
+            <div className="project-actions">
+              {p.url && (
+                <a href={p.url} target="_blank" rel="noreferrer">
+                  <Image
+                    unoptimized
+                    src={"/brands/" + p.logo + ".webp"}
+                    className={"org-mark " + p.logo}
+                    alt=""
+                    width={30}
+                    height={30}
+                  />
+                  Visit {p.name}
+                  <Arrow />
+                </a>
+              )}
+              {!p.url && (
+                <Link href={"/work/" + p.slug}>
+                  Read case study <Arrow />
+                </Link>
+              )}
             </div>
-            <div className="project-title">
-              <h3>{p.name}</h3>
-              <Arrow />
-            </div>
-            <p>{p.summary}</p>
-          </Link>
+          </article>
         ))}
       </div>
       <details className="archive">
@@ -189,26 +212,54 @@ function About() {
       <div className="bio">
         <h2>About me</h2>
         <p>
-          I spent a year and a half working remotely with Doctreen’s team in Montpellier, France. I started
-          out testing how different language models handled medical reports and went on to build the services
-          that generated them. One change to the way I formatted model inputs cut token use by nearly 40%.
+          I spent a year and a half working remotely with{" "}
+          <a className="body-link" href={experience[1].url} target="_blank" rel="noreferrer">
+            Doctreen
+          </a>
+          ’s team in Montpellier, France. I started out testing how different language models handled medical
+          reports and went on to build the services that generated them. One change to the way I formatted
+          model inputs cut token use by nearly 40%.
         </p>
-        <p>
-          I finished my BTech in computer science at Amrita Vishwa Vidyapeetham in 2025 and returned for my
-          MTech in July 2026. I’m studying how AI agents make decisions and how we can use computer vision to
-          analyse tissue samples in computational pathology.
-        </p>
+        <h3>Education</h3>
+        <a className="campus-link" href={college.url} target="_blank" rel="noreferrer">
+          <Image unoptimized src="/brands/amrita.webp" width={114} height={39} alt="" />
+          <span>
+            {college.name}
+            <small>{college.location}</small>
+          </span>
+          <Arrow />
+        </a>
+        <p className="programme">{college.programme}</p>
+        {college.degrees.map((d) => (
+          <details key={d.degree}>
+            <summary>
+              <span>{d.degree}</span>
+              <small>{d.period}</small>
+            </summary>
+            <p>{d.detail}</p>
+          </details>
+        ))}
         <h3>Experience</h3>
         {experience.map((row) => (
           <details key={row.role}>
             <summary>
-              <span>
-                {row.role} <span>at {row.company}</span>
+              <span className="role-with-logo">
+                <Image
+                  unoptimized
+                  className={"org-mark " + row.logo}
+                  src={"/brands/" + row.logo + ".webp"}
+                  width={35}
+                  height={35}
+                  alt=""
+                />
+                <span>
+                  {row.role} <span>at {row.company}</span>
+                </span>
               </span>
               <small>{row.period}</small>
             </summary>
             <p>{row.note}</p>
-            <a className="inline-link" href={row.url}>
+            <a className="inline-link" href={row.url} target="_blank" rel="noreferrer">
               {row.company} <Arrow />
             </a>
           </details>

@@ -54,8 +54,38 @@ export function StoryMotion() {
           });
     }
     setup();
+    // Hash navigation can run before the mobile layout and local fonts settle.
+    // Align once on arrival and leave manual scrolling and history restores alone.
+    const hash = location.hash;
+    const target = document.getElementById(hash.slice(1));
+    const restoring = performance.getEntriesByType("navigation")[0] as
+      PerformanceNavigationTiming | undefined;
+    let frame = 0;
+    let interrupted = false;
+    function cancelLanding() {
+      interrupted = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("wheel", cancelLanding);
+      window.removeEventListener("touchstart", cancelLanding);
+      window.removeEventListener("keydown", cancelLanding);
+      window.removeEventListener("pointerdown", cancelLanding);
+    }
+    if (target && restoring?.type !== "back_forward") {
+      window.addEventListener("wheel", cancelLanding, { passive: true });
+      window.addEventListener("touchstart", cancelLanding, { passive: true });
+      window.addEventListener("keydown", cancelLanding);
+      window.addEventListener("pointerdown", cancelLanding);
+      void document.fonts.ready.then(() => {
+        if (interrupted) return;
+        frame = requestAnimationFrame(() => {
+          if (location.hash === hash) target.scrollIntoView({ behavior: "instant" });
+          cancelLanding();
+        });
+      });
+    }
     query.addEventListener("change", setup);
     return () => {
+      cancelLanding();
       cancel();
       query.removeEventListener("change", setup);
       offX();

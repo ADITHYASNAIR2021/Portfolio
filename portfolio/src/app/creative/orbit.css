@@ -1,0 +1,1568 @@
+html:has(.orbit) {
+  background: #020407;
+  scroll-padding: 0;
+  scroll-behavior: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+html:has(.orbit)::-webkit-scrollbar {
+  display: none;
+}
+.orbit {
+  --ember: #ff7742;
+  --ice: #d5e4f8;
+  --edge: clamp(22px, 4.5vw, 110px);
+  --bar: clamp(76px, 11svh, 118px);
+  --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  background: #020407;
+  color: #f9faff;
+  isolation: isolate;
+}
+.orbit :focus-visible {
+  outline: 2px solid #ff9c65;
+  outline-offset: 4px;
+}
+.orbit .skip {
+  color: #000;
+  z-index: 200;
+}
+.orbit a,
+.orbit button {
+  touch-action: manipulation;
+}
+.orbit :is(h1, h2, .mission-brand) {
+  font-family: var(--flight), sans-serif;
+  font-weight: 530;
+  color: #fbfcff;
+}
+.orbit b {
+  color: var(--ember);
+  font-weight: inherit;
+}
+.orbit p {
+  color: #dae2ef;
+  line-height: 1.55;
+}
+.orbital {
+  --profile: 0;
+  --ground: 1;
+  --near: 1;
+  --orbit: 0;
+  --far: 0;
+  --fly: 0;
+  --mx: 0;
+  --my: 0;
+}
+.orbital[data-station="1"] {
+  --near: 0;
+  --ground: 0;
+  --orbit: 1;
+  --fly: 1;
+}
+.orbital[data-station="2"] {
+  --near: 0;
+  --profile: 1;
+  --ground: 0;
+  --fly: 2;
+}
+.orbital[data-station="3"] {
+  --near: 0;
+  --far: 1;
+  --fly: 2;
+}
+.trip > div {
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.cockpit,
+.readout,
+.station-nav,
+.universe {
+  position: fixed;
+  z-index: 3;
+}
+.cockpit,
+.cockpit nav,
+.mission-brand,
+.orbit-tools,
+.exit-orbit,
+.burn,
+.readout,
+.meter,
+.prompt,
+.vault-top,
+.view-switch,
+.orbit-email,
+.outbound,
+.outbound a,
+.bio-heading,
+.story-head,
+.story-controls,
+.story-rail {
+  display: flex;
+  align-items: center;
+}
+.cockpit {
+  inset: 0 0 auto;
+  height: var(--bar);
+  padding-inline: var(--edge);
+  justify-content: space-between;
+  background: linear-gradient(#020407a8, transparent);
+  font-size: 1rem;
+}
+.mission-brand {
+  gap: 9px;
+  font-size: 1.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cockpit nav {
+  gap: clamp(32px, 3.6vw, 70px);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.cockpit nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #dae0ea;
+  position: relative;
+}
+.cockpit nav a[aria-current],
+.cockpit nav a:hover {
+  color: white;
+}
+.cockpit nav a[aria-current]:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ember);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+}
+.orbit-tools {
+  gap: 16px;
+}
+.disk,
+.exit-orbit,
+.view-switch {
+  border-radius: 40px;
+  border: 1px solid #d6e6ff60;
+  background: #0209125c;
+  min-height: 44px;
+  justify-content: center;
+  gap: 0.7em;
+  line-height: 1.1;
+  color: white;
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 0 1.22em;
+  backdrop-filter: blur(12px);
+}
+.disk {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  font-size: 1.36rem;
+}
+.disk:hover,
+.exit-orbit:hover,
+.view-switch:hover {
+  background: white;
+  color: black;
+}
+.exit-orbit svg,
+.outbound svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.universe {
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 1;
+}
+.cosmos,
+.planet-plate,
+.eclipse,
+.phase,
+.star-field,
+.searchlight,
+.spacewalker:before {
+  position: absolute;
+  inset: 0;
+}
+.cosmos {
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #010306;
+}
+.planet-plate {
+  inset: -4%;
+  opacity: var(--ground);
+  transform-origin: 70% 53%;
+  transform: translate(calc(var(--mx) * -3%), calc(var(--my) * -2% + var(--fly) * 6%))
+    scale(calc(0.78 + var(--ground) * 0.22));
+}
+.planet-plate img,
+.searchlight {
+  object-fit: cover;
+  object-position: 57% center;
+  filter: brightness(0.85) saturate(0.96);
+}
+.searchlight {
+  background: url("/images/orbit/earth.webp") 57% center/cover no-repeat;
+  filter: brightness(1.12);
+  mask-image: radial-gradient(
+    ellipse 33vw 39vw at calc(50% + var(--mx) * 92%) calc(50% + var(--my) * 92%),
+    black,
+    transparent
+  );
+}
+.eclipse {
+  background:
+    linear-gradient(90deg, #01050d95, transparent 68%),
+    linear-gradient(transparent 47%, #0104102e 69%, #01050bf0);
+}
+.star-field {
+  width: 100%;
+  height: 100%;
+}
+.phase[inert] {
+  pointer-events: none;
+}
+.departure {
+  opacity: var(--near);
+  transform: scale(calc(1 + (1 - var(--near)) * 0.34));
+  transform-origin: 68% 45%;
+}
+.spacewalker {
+  position: absolute;
+  top: 50%;
+  left: 70%;
+  height: min(71svh, 57vw);
+  aspect-ratio: 1122/1402;
+  translate: calc(-50% + var(--mx) * 9%) calc(-50% + var(--my) * 6%);
+  pointer-events: none;
+  animation: launch 2.15s cubic-bezier(0.13, 0.64, 0.21, 1) backwards;
+}
+.spacewalker img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  animation: free-fall 10s ease-in-out infinite alternate;
+  filter: drop-shadow(0 20px 30px #0006);
+}
+@keyframes free-fall {
+  from {
+    transform: translateY(1%) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-3%) rotate(5deg);
+  }
+}
+@keyframes launch {
+  from {
+    transform: scale(1.62) translate(14%, 14%) rotate(-10deg);
+    opacity: 0;
+  }
+}
+.call-sign {
+  position: absolute;
+  left: calc(var(--edge) * 1.55);
+  top: 49%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.telemetry {
+  font: 500 clamp(0.72rem, 0.9vw, 0.9rem)/1.35 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.call-sign .telemetry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ice);
+}
+.call-sign .telemetry i {
+  width: 25px;
+  height: 2px;
+  background: var(--ember);
+  box-shadow: 0 0 16px #ff723f66;
+}
+.call-sign h1 {
+  font-size: clamp(68px, min(10.2vw, 17svh), 244px);
+  letter-spacing: 0;
+  word-spacing: 0.08em;
+  line-height: 0.84;
+  text-transform: uppercase;
+  margin: 0.22em 0 0.31em -0.035em;
+  font-weight: 565;
+}
+.call-sign h1 span {
+  display: block;
+  animation: reentry 1.16s 0.14s var(--curve) backwards;
+}
+.call-sign h1 span + span {
+  animation-delay: 0.23s;
+}
+.call-sign .telemetry,
+.call-sign a {
+  animation: reentry 1.2s 0.38s var(--curve) backwards;
+}
+@keyframes reentry {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    filter: blur(10px);
+  }
+}
+.burn {
+  background: var(--ember);
+  color: #100905;
+  font-size: 1.02rem;
+  min-height: 54px;
+  gap: 1.45em;
+  border-radius: 3px;
+  padding: 0 1.5em;
+  font-weight: 750;
+  line-height: 1;
+  width: fit-content;
+}
+.burn:hover {
+  background: #ff9a6b;
+  transform: translateY(-2px);
+}
+.burn:hover svg {
+  transform: translateY(3px);
+}
+.station-nav {
+  right: calc(var(--edge) * 0.5);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.station-nav a {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+}
+.station-nav span {
+  display: block;
+  width: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d7e5f5a8;
+  box-shadow: 0 0 5px #000;
+}
+.station-nav [aria-current] span {
+  background: var(--ember);
+  outline: 1px solid #ffc4a8;
+  outline-offset: 5px;
+}
+.readout {
+  justify-content: space-between;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: clamp(12px, 3.7svh, 45px);
+  height: 44px;
+  font-size: clamp(0.68rem, 0.84vw, 0.84rem);
+  color: var(--ice);
+  text-shadow: 0 1px 5px #000;
+}
+.meter {
+  gap: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.meter i {
+  width: clamp(58px, 8vw, 150px);
+  height: 2px;
+  background: #ffffff42;
+  position: relative;
+}
+.meter i:before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  content: "";
+  background: var(--ember);
+  width: calc(25% + var(--travel, 0) * 75%);
+}
+.prompt {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 10px;
+  min-height: 44px;
+}
+.prompt svg {
+  color: var(--ember);
+}
+.prompt[href="#launch"] svg {
+  transform: rotate(180deg);
+}
+.prompt:hover,
+.outbound a:hover,
+.orbit-email:hover {
+  color: #ff996c;
+}
+.vault {
+  opacity: var(--orbit);
+  transform: scale(calc(0.66 + var(--orbit) * 0.34));
+}
+.vault-top {
+  position: absolute;
+  top: calc(var(--bar) + 1svh);
+  left: var(--edge);
+  right: var(--edge);
+  justify-content: space-between;
+  z-index: 2;
+}
+.vault-top h2 {
+  letter-spacing: -0.012em;
+  font-size: clamp(1.6rem, 2.5vw, 3rem);
+}
+.vault-top h2 span {
+  color: var(--ember);
+  font: 500 0.5em var(--mono);
+  letter-spacing: 0.04em;
+}
+.cloud {
+  position: absolute;
+  inset: 18% 6% 14%;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  transform: rotate(calc((var(--fly) - 1) * 15deg));
+}
+.cloud:active {
+  cursor: grabbing;
+}
+.memory {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: min(15vw, 22svh);
+  aspect-ratio: 1.52;
+  border: 1px solid #ffffff5e;
+  background: #06090e;
+  box-shadow: 0 10px 30px #0007;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom !important;
+}
+.orbit-photo {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/orbit/archive.webp");
+  background-size: 303% 304%;
+  background-repeat: no-repeat;
+}
+.memory .orbit-photo {
+  filter: brightness(var(--shade, 1));
+  transition:
+    filter 0.3s,
+    scale 0.5s var(--curve);
+}
+.memory:hover,
+.memory:focus-visible {
+  z-index: 150 !important;
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+.memory:hover .orbit-photo,
+.memory:focus-visible .orbit-photo {
+  filter: brightness(1.12);
+  scale: 1.07;
+}
+.artifact-title {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 22% 9% 5% 6%;
+  background: linear-gradient(transparent, #000c);
+  color: white;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: left;
+  font-size: clamp(0.75rem, 1.1vw, 1.2rem);
+}
+.artifact-title small {
+  display: none;
+}
+.memory > svg {
+  position: absolute;
+  right: 6%;
+  top: 9%;
+  color: white;
+  filter: drop-shadow(0 0 3px #111);
+}
+.orbit-hint {
+  position: absolute;
+  bottom: 11.5%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  color: #b1bdd0;
+  font-size: 0.71rem;
+}
+.orbital:is([data-grid="true"], :not([data-flight])) .cloud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  inset: calc(var(--bar) + 72px) 10% 13%;
+  gap: clamp(8px, 1.1vw, 22px);
+  cursor: auto;
+  transform: none;
+}
+.orbital:is([data-grid="true"], :not([data-flight])) .memory {
+  position: relative;
+  inset: auto;
+  transform: none !important;
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.orbital:is([data-grid="true"], :not([data-flight])) .artifact-title {
+  padding: 20% 6% 4%;
+  font-size: clamp(0.9rem, 1.45vw, 1.6rem);
+}
+.orbital:is([data-grid="true"], :not([data-flight])) .memory .orbit-photo {
+  filter: none;
+  top: 50%;
+  translate: 0 -50%;
+  height: auto;
+  aspect-ratio: 1.5;
+  width: 100%;
+  min-height: 100%;
+}
+.orbital:is([data-grid="true"], :not([data-flight])) .orbit-hint {
+  display: none;
+}
+.arrival {
+  opacity: var(--far);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  background: linear-gradient(#01030922, #03070ee0 55%, #03060c40);
+  transform: translateY(calc((1 - var(--far)) * 22%));
+}
+.bio-heading {
+  gap: 1em;
+  text-align: left;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.bio-heading .telemetry {
+  display: block;
+  font-size: 0.7rem;
+  color: #c3cdd9;
+  margin-top: 0.3em;
+}
+.bio-heading img {
+  object-fit: cover;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-position: center 22%;
+}
+.arrival h2 {
+  margin: 0.24em 0 0.2em;
+  font-size: min(10.6vw, 16svh);
+  font-weight: 510;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.arrival p {
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  max-width: min(46ch, 80%);
+  margin: 0;
+}
+.orbit-email {
+  gap: 0.6em;
+  color: #ff9d70;
+  font-size: clamp(1rem, 1.75vw, 2rem);
+  margin: 1em auto 0;
+  min-height: 44px;
+}
+.outbound {
+  gap: clamp(1rem, 3vw, 48px);
+  justify-content: center;
+  margin-top: 1em;
+}
+.outbound a {
+  gap: 0.3em;
+  min-height: 44px;
+  font-size: 1rem;
+}
+dialog.orbit-story {
+  background: #020409;
+  color: white;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 0 var(--edge);
+  isolation: isolate;
+  overflow-x: hidden;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior: contain;
+}
+.orbit-story[open] {
+  display: grid;
+  grid-template-rows: var(--bar) minmax(min-content, 1fr) auto;
+}
+.story-head,
+.story-controls {
+  justify-content: space-between;
+}
+.story-head {
+  padding-block: 10px;
+}
+.story-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 65%;
+  overflow: hidden;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 50%);
+  animation: sweep 0.76s var(--curve) both;
+}
+.story-art[data-reverse="true"] {
+  animation-direction: normal;
+  animation-name: reverse-sweep;
+}
+@keyframes sweep {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 122% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes reverse-sweep {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, -22% 100%);
+  }
+}
+.story-art .orbit-photo {
+  width: max(100%, 150dvh);
+  height: auto;
+  aspect-ratio: 1.5;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: push-in 8s ease-out both;
+}
+@keyframes push-in {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1.02;
+  }
+}
+.story-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#0006, transparent 22%, transparent 65%, #020409),
+    linear-gradient(90deg, #010409c4, transparent 65%);
+}
+.story-text {
+  align-self: center;
+  padding: 26px 0 35px 2vw;
+}
+.story-text > div {
+  animation: reentry 0.65s var(--curve);
+}
+.story-text .telemetry {
+  color: #ff986d;
+}
+.story-text h2 {
+  letter-spacing: -0.013em;
+  font-size: clamp(4.6rem, 8.25vw, 10rem);
+  font-weight: 510;
+  line-height: 0.98;
+  margin: 0.22em 0;
+  max-width: 10ch;
+  text-wrap: balance;
+}
+.story-text p {
+  max-width: min(40ch, 45vw);
+  margin: 0 0 1.7em;
+}
+.story-controls {
+  padding: 1.3rem 0 4svh;
+  gap: 12px;
+}
+.story-rail {
+  gap: 8px;
+  justify-content: center;
+}
+.story-rail button {
+  position: relative;
+  width: min(6vw, 92px);
+  height: clamp(42px, 4vw, 62px);
+  opacity: 0.6;
+  overflow: hidden;
+}
+.story-rail button[aria-current],
+.story-rail button:hover {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+  opacity: 1;
+}
+.orbit [data-still="true"] * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 900px) {
+  .cockpit nav {
+    gap: 24px;
+    font-size: 0.95rem;
+  }
+  .orbit-tools {
+    gap: 8px;
+  }
+  .station-nav {
+    right: 1vw;
+  }
+  .memory {
+    width: 18.5vw;
+  }
+  .story-text h2 {
+    font-size: 8.5vw;
+  }
+  .readout {
+    bottom: 2svh;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .orbit {
+    --bar: 72px;
+    --edge: 5vw;
+  }
+  .mission-brand {
+    font-size: 1.28rem;
+    gap: 6px;
+  }
+  .mission-brand svg {
+    width: 32px;
+  }
+  .cockpit nav,
+  .coordinates {
+    display: none;
+  }
+  .exit-orbit,
+  .disk,
+  .view-switch {
+    font-size: 0.86rem;
+    min-height: 40px;
+  }
+  .disk {
+    width: 40px;
+    font-size: 1.24rem;
+  }
+  .call-sign {
+    left: 7%;
+    top: calc(var(--bar) + 4%);
+    transform: none;
+  }
+  .call-sign h1 {
+    font-size: min(16.25vw, 10.1svh);
+    margin: 0.29em 0 0.37em;
+    line-height: 0.86;
+  }
+  .call-sign .telemetry {
+    font-size: clamp(0.67rem, 2.45vw, 0.84rem);
+    gap: 10px;
+    letter-spacing: 0.09em;
+  }
+  .call-sign .telemetry i {
+    width: 15px;
+  }
+  .burn {
+    font-size: 0.91rem;
+    min-height: 46px;
+    gap: 1em;
+    padding-inline: 1.15em;
+  }
+  .spacewalker {
+    left: 53%;
+    top: 65%;
+    height: min(48svh, 95vw);
+  }
+  .planet-plate {
+    inset: -4% -8%;
+    transform: translate(calc(var(--mx) * -3%), calc(var(--my) * -2% + 11% + var(--fly) * 5%))
+      scale(calc(0.78 + var(--ground) * 0.22));
+  }
+  .planet-plate img {
+    object-position: 65% center;
+  }
+  .searchlight {
+    background-position: 65% center;
+  }
+  .readout {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    bottom: 1.7svh;
+  }
+  .meter {
+    gap: 8px;
+  }
+  .meter i {
+    width: 12vw;
+  }
+  .prompt {
+    position: static;
+    transform: none;
+    gap: 6px;
+  }
+  .station-nav {
+    display: none;
+  }
+  .vault-top h2 {
+    font-size: clamp(1.3rem, 5.3vw, 2rem);
+  }
+  .vault-top {
+    top: calc(var(--bar) + 1vh);
+  }
+  .memory {
+    width: min(27vw, 20svh);
+  }
+  .artifact-title {
+    font-size: clamp(0.68rem, 2.8vw, 1.1rem);
+  }
+  .memory > svg {
+    width: 15px;
+    height: 15px;
+  }
+  .orbit-hint {
+    font-size: 0.65rem;
+    letter-spacing: 0.075em;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .cloud {
+    inset: calc(var(--bar) + 62px) 10% 11% var(--edge);
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .memory {
+    background: none;
+    border: none;
+    border-top: 1px solid #ffffff33;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .memory .orbit-photo {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: auto;
+    height: 75%;
+    min-height: 0;
+    aspect-ratio: 1.5;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .artifact-title {
+    position: static;
+    background: none;
+    padding: 0;
+    width: auto;
+    font-size: clamp(0.95rem, 3.7vw, 1.4rem);
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .memory svg {
+    position: static;
+    margin-left: auto;
+  }
+  .story-head .telemetry {
+    font-size: 0.7rem;
+  }
+  .story-art {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 51%;
+    mask-image: linear-gradient(black 48%, transparent);
+  }
+  .story-art .orbit-photo {
+    width: max(100%, 78dvh);
+  }
+  .story-art:after {
+    background: linear-gradient(#0009, transparent 30%);
+  }
+  .story-text {
+    padding: 26svh 0 1.6rem;
+    align-self: end;
+  }
+  .story-text h2 {
+    font-size: min(12vw, 8svh);
+    max-width: 100%;
+    margin: 0.25em 0;
+  }
+  .story-text p {
+    max-width: 42ch;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .story-controls {
+    padding: 0 0 4svh;
+    gap: 5px;
+  }
+  .story-rail {
+    gap: 0;
+    flex: 1;
+  }
+  .story-rail button {
+    width: 11%;
+    height: 44px;
+    opacity: 1;
+  }
+  .story-rail .orbit-photo {
+    display: none;
+  }
+  .story-rail button:before {
+    content: "";
+    position: absolute;
+    inset: 50% 12% auto;
+    height: 3px;
+    background: #657083;
+  }
+  .story-rail button[aria-current],
+  .story-rail button:hover {
+    outline: none;
+  }
+  .story-rail button[aria-current]:before {
+    background: var(--ember);
+  }
+  .story-rail button:focus-visible {
+    outline: 1px solid white;
+    outline-offset: 0;
+  }
+  .arrival h2 {
+    font-size: 13vw;
+    margin: 0.6em 0 0.45em;
+  }
+  .outbound {
+    flex-wrap: wrap;
+    width: 85%;
+    gap: 0 18px;
+  }
+  .outbound a {
+    font-size: 0.88rem;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .orbit {
+    --bar: 54px;
+  }
+  .cockpit nav {
+    display: none;
+  }
+  .call-sign {
+    left: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .call-sign h1 {
+    font-size: 15svh;
+  }
+  .spacewalker {
+    height: 67svh;
+    left: 71%;
+    top: 50%;
+  }
+  .burn {
+    min-height: 40px;
+    font-size: 0.88rem;
+  }
+  .vault-top {
+    top: var(--bar);
+  }
+  .vault-top h2 {
+    font-size: 1.25rem;
+  }
+  .cloud {
+    inset: 22% 7% 12%;
+  }
+  .orbit-hint {
+    display: none;
+  }
+  .readout {
+    bottom: 0;
+  }
+  .arrival h2 {
+    font-size: 11svh;
+    margin: 0.23em 0;
+  }
+  .arrival p {
+    font-size: 0.92rem;
+  }
+  .bio-heading img {
+    width: 42px;
+    height: 42px;
+  }
+  .outbound,
+  .orbit-email {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .story-text {
+    padding: 18px 0;
+  }
+  .story-text h2 {
+    font-size: 10svh;
+  }
+  .story-text p {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+  .story-controls {
+    padding: 0 0 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.orbit) {
+    scroll-behavior: auto;
+  }
+}
+@media (scripting: none) {
+  html:has(.orbit) {
+    scroll-snap-type: none;
+  }
+  .trip,
+  .station-nav,
+  .readout,
+  .cockpit nav,
+  .motion-switch,
+  .call-sign a,
+  .vault,
+  .arrival {
+    display: none;
+  }
+  .universe {
+    position: relative;
+    height: 100svh;
+  }
+  .orbit-index {
+    padding: 2rem;
+  }
+  .orbit-index a {
+    display: block;
+    padding: 1rem 0;
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .orbital:is([data-grid="true"], :not([data-flight])) .cloud {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    inset: 105px 6% 50px;
+    gap: 5px;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .artifact-title {
+    font-size: 0.79rem;
+    padding: 0 5% 5%;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .memory .orbit-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.37;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .memory svg {
+    display: none;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .memory {
+    display: block;
+  }
+  .orbital:is([data-grid="true"], :not([data-flight])) .artifact-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+  .memory {
+    width: 22svh;
+  }
+  .memory .artifact-title {
+    font-size: 0.62rem;
+  }
+  .arrival .bio-heading {
+    display: none;
+  }
+  .story-art {
+    width: 65%;
+    height: 100%;
+    inset: 0 0 0 auto;
+    mask-image: linear-gradient(90deg, transparent, black);
+  }
+  .story-text p {
+    max-width: 54vw;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .call-sign {
+    top: 14%;
+  }
+  .spacewalker {
+    height: 44svh;
+    left: 56%;
+    top: 68%;
+  }
+  .vault-top {
+    top: 66px;
+  }
+  .arrival h2 {
+    margin: 0.3em 0;
+  }
+}
+html:has(.orbital[data-still="true"]) {
+  scroll-behavior: auto;
+}
+
+.orbit-story .story-art.underlay,
+.orbit-story .underlay .orbit-photo {
+  animation: none;
+}
+.orbit-story .underlay {
+  z-index: -2;
+}
+.orbital[data-grid="false"][data-flight] .cloud::before {
+  content: "";
+  position: absolute;
+  inset: 12.5% 13%;
+  margin: auto;
+  border-radius: 50%;
+  border: 1px solid #bccfff24;
+  max-width: 114svh;
+  max-height: 118vw;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .orbital[data-grid="false"][data-flight] .cloud::before {
+    inset-inline: 14%;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .vault-top {
+    top: var(--bar);
+  }
+  .orbital[data-grid="false"][data-flight] .cloud {
+    inset: 27% 7% 10%;
+  }
+  .orbital[data-grid="false"][data-flight] .cloud::before {
+    display: none;
+  }
+}
+
+.orbit .orbit-mark {
+  display: block;
+  flex: none;
+  height: 43px;
+  width: auto;
+  max-width: 128px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+  padding: 3px;
+}
+.story-meta,
+.story-links,
+.story-links a,
+.pilot a,
+.records a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.story-meta small {
+  display: block;
+  color: #d3dfef;
+  margin-top: 5px;
+}
+.story-links {
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.story-links a:last-child:not(.burn),
+.pilot a,
+.records a {
+  display: inline-flex;
+  gap: 0.3em;
+  min-height: 34px;
+  color: #ffac86;
+}
+.story-text .stack {
+  font-size: 0.87rem;
+  color: #b5cce6;
+  max-width: min(54ch, 45vw);
+  margin: -0.55em 0 2em;
+}
+.credentials {
+  opacity: var(--profile);
+  transform: translateY(calc((1 - var(--profile)) * 9%));
+  background: radial-gradient(ellipse at 25% 55%, #12366483, transparent 60%);
+  display: grid;
+  place-items: center;
+  padding: var(--bar) 8vw max(55px, 10svh);
+}
+.dossier {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 8%;
+  width: min(100%, 1160px);
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #66809c transparent;
+  padding: 5px;
+}
+.pilot img {
+  width: min(100%, 36svh);
+  height: min(38svh, 31vw);
+  object-fit: cover;
+  object-position: 50% 24%;
+  border-radius: 50% 50% 3px 3px;
+}
+.pilot h2 {
+  font-size: clamp(1.75rem, 3.1vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0.47em 0 0.1em;
+}
+.pilot p,
+.records p {
+  font-size: clamp(0.91rem, 1.13vw, 1.1rem);
+  margin: 0.35em 0;
+  line-height: 1.45;
+  color: #bfcde0;
+}
+.topics {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 3rem);
+  border-bottom: 1px solid #ffffff2e;
+}
+.topics button {
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  min-height: 48px;
+  color: #b6c2d2;
+  border-bottom: 2px solid transparent;
+}
+.topics button[aria-pressed="true"] {
+  color: white;
+  border-color: var(--ember);
+}
+.records {
+  animation: profile-in 0.42s ease-out;
+}
+@keyframes profile-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(9px);
+  }
+}
+.records article {
+  display: flex;
+  gap: 20px;
+  align-items: start;
+  margin: clamp(15px, 3vh, 38px) 0;
+}
+.records small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #bfd2ec;
+}
+.records h3 {
+  font:
+    510 clamp(1.1rem, 1.7vw, 1.6rem)/1.25 var(--flight),
+    sans-serif;
+  color: white;
+  letter-spacing: 0;
+  margin: 0.15em 0;
+}
+.records h3 a {
+  min-height: 0;
+}
+.records a svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+.records .campus {
+  display: block;
+}
+.campus a {
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+.menu-trigger {
+  display: none;
+}
+.orbit .flight-menu {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 440px);
+  height: fit-content;
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 22px 28px;
+  color: white;
+  background: #060f1b;
+  border: 1px solid #28394c;
+}
+.flight-menu button {
+  margin-left: auto;
+}
+.flight-menu nav {
+  display: grid;
+}
+.flight-menu a {
+  display: block;
+  font: 510 1.65rem var(--flight);
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff24;
+}
+.flight-menu a[aria-current] {
+  color: var(--ember);
+}
+.flight-menu::backdrop {
+  background: #020611ce;
+  backdrop-filter: blur(14px);
+}
+.orbital[data-transit] .phase {
+  pointer-events: none;
+}
+@media (max-width: 960px), (max-aspect-ratio: 4/5), (max-height: 620px) and (orientation: landscape) {
+  .cockpit nav {
+    display: none;
+  }
+  .menu-trigger {
+    display: grid;
+  }
+  .orbit-tools {
+    gap: 7px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .credentials {
+    padding: var(--bar) var(--edge) max(58px, 9svh);
+  }
+  .dossier {
+    display: block;
+    max-width: 550px;
+  }
+  .pilot {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0 0 1svh;
+  }
+  .pilot img {
+    width: clamp(65px, 22vw, 108px);
+    height: clamp(86px, 27vw, 132px);
+  }
+  .pilot p,
+  .records p {
+    font-size: clamp(0.85rem, 3.62vw, 1rem);
+  }
+  .pilot h2 {
+    font-size: clamp(1.28rem, 6vw, 2rem);
+    margin: 0;
+  }
+  .pilot a {
+    font-size: 0.88rem;
+  }
+  .topics {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .topics button {
+    font-size: clamp(0.8rem, 3.65vw, 1.15rem);
+  }
+  .records article {
+    gap: 12px;
+    margin: 2.25svh 0;
+  }
+  .records h3 {
+    font-size: clamp(0.96rem, 4.1vw, 1.3rem);
+  }
+  .orbit .orbit-mark {
+    height: 34px;
+  }
+  .records small {
+    font-size: 0.72rem;
+  }
+  .story-text {
+    padding-top: 21svh;
+  }
+  .story-text .stack {
+    max-width: 42ch;
+    margin-bottom: 1.2rem;
+  }
+  .story-links {
+    gap: 15px;
+    font-size: 0.9rem;
+  }
+  .story-links a {
+    gap: 6px;
+  }
+}
+@media (max-width: 375px) {
+  .orbit-tools {
+    gap: 5px;
+  }
+  .exit-orbit {
+    font-size: 0.78rem;
+    padding: 0 9px;
+    gap: 4px;
+  }
+  .mission-brand {
+    font-size: 1.06rem;
+    gap: 3px;
+  }
+  .orbit .disk {
+    width: 37px;
+    min-height: 37px;
+  }
+  .story-links .burn {
+    font-size: 0.81rem;
+    padding: 0 10px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .credentials {
+    padding: 56px 7vw 46px;
+  }
+  .dossier {
+    display: block;
+  }
+  .pilot {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin: 0;
+  }
+  .pilot img {
+    width: 62px;
+    height: 78px;
+  }
+  .pilot h2 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .pilot p {
+    margin: 0;
+  }
+  .story-text {
+    padding-top: 10px;
+  }
+}
+
+.campus a svg {
+  flex: none;
+}
+.story-meta .telemetry small {
+  font-size: 0.75rem;
+  letter-spacing: 0.07em;
+}
+.orbital[data-transit] .searchlight {
+  opacity: 0;
+}
+.orbital[data-transit] .spacewalker img {
+  animation-play-state: paused;
+}
+.orbital[data-transit] .memory .orbit-photo {
+  transition: none;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .story-art:after {
+    background: linear-gradient(#0009, transparent 30%, #020409a1 74%, #020409);
+  }
+  .campus a {
+    gap: 9px;
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+  .orbit .campus .orbit-mark {
+    height: 28px;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .story-text {
+    padding: 15svh 0 10px;
+  }
+  .story-text p {
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
+  }
+  .story-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: linear-gradient(#020409be, transparent);
+  }
+  .story-art {
+    height: 41%;
+  }
+  .story-controls {
+    padding-bottom: 10px;
+  }
+  .story-meta .telemetry {
+    font-size: 0.63rem;
+  }
+  .story-meta .telemetry small {
+    font-size: 0.65rem;
+  }
+  .story-text .stack {
+    font-size: 0.79rem;
+    margin-bottom: 1em;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .story-art:after {
+    background: linear-gradient(90deg, #020409a1, transparent);
+  }
+  .story-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #020409ed;
+  }
+}
+.orbital[data-flight="css"] .cosmos:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--orbit);
+  background: radial-gradient(
+    circle,
+    #010304 9vmin,
+    #fae8d1 9.4vmin,
+    #5786df 10vmin,
+    #09204766 14vmin,
+    transparent 29vmin
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

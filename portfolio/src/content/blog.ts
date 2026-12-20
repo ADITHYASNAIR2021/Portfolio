@@ -20,7 +20,7 @@ export const latestPost = {
   publishedLabel: "August 25, 2026",
   readingTime: "10 min read",
   category: "Agent Infrastructure",
-  image: "/images/agent-memory-lab-v1.webp",
+  image: "/images/agent-runtime.webp",
   imageAlt: "Editorial illustration of a durable agent workflow moving through observable checkpoints",
 };
 

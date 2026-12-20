@@ -9,6 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updated,
       images: [siteUrl + profile.image, siteUrl + "/images/adithya-avatar.webp"],
     },
+    {
+      url: siteUrl + "/creative",
+      lastModified: updated,
+      images: [siteUrl + "/images/orbit/earth.webp"],
+    },
     ...projects.map((p) => ({
       url: siteUrl + "/work/" + p.slug,
       lastModified: updated,

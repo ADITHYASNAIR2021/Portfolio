@@ -1,4 +1,4 @@
-import { experience, profile, projects, research, siteUrl } from "@/content/story";
+import { college, experience, profile, projects, research, siteUrl } from "@/content/story";
 import { posts } from "@/content/blog";
 
 export const dynamic = "force-static";
@@ -10,10 +10,38 @@ export function GET() {
       "## Profile",
       "- [Portfolio](" + siteUrl + "/)",
       "- [Résumé](" + siteUrl + profile.resume + ")",
-      "- MTech in Computer Science with AI and ML in progress at Amrita Vishwa Vidyapeetham since July 2026.",
-      ...experience.map((row) => "- " + row.role + ", " + row.company + " (" + row.period + "). " + row.note),
+      ...college.degrees.map(
+        (d) =>
+          "- " +
+          d.degree +
+          " in " +
+          college.programme +
+          ", [" +
+          college.name +
+          "](" +
+          college.url +
+          ") (" +
+          d.period +
+          "). " +
+          d.detail,
+      ),
+      ...experience.map(
+        (row) =>
+          "- " + row.role + ", " + "[" + row.company + "](" + row.url + ") (" + row.period + "). " + row.note,
+      ),
       "## Projects",
-      ...projects.map((p) => "- [" + p.name + "](" + siteUrl + "/work/" + p.slug + ") — " + p.summary),
+      ...projects.map(
+        (p) =>
+          "- [" +
+          p.name +
+          "](" +
+          siteUrl +
+          "/work/" +
+          p.slug +
+          ") — " +
+          p.summary +
+          (p.url ? " [Live site](" + p.url + ")" : ""),
+      ),
       "## Research",
       "- [SPARE](" +
         siteUrl +
@@ -25,7 +53,8 @@ export function GET() {
         research.summary +
         " " +
         research.result,
-      "## Journal",
+      "## Blog",
+      "- [Field notes](" + siteUrl + "/blog)",
       ...posts.map((p) => "- [" + p.title + "](" + siteUrl + "/blog/" + p.slug + ")"),
       "## Contact",
       "- " + profile.email,

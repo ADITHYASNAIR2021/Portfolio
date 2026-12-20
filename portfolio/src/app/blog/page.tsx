@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { JournalHeader, JournalFooter } from "@/components/JournalChrome";
-import { Writing } from "@/components/PortfolioExperience";
+import Image from "next/image";
+import Link from "next/link";
+import { Arrow } from "@/components/Icons";
+import "./blog.css";
 import { posts } from "@/content/blog";
 import { siteUrl, profile } from "@/content/story";
 const title = "AI Systems Journal";
@@ -37,10 +40,47 @@ export default function Blog() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blog).replace(/</g, "\\u003c") }}
       />
       <JournalHeader />
-      <main className="wrap block-space journal-page" id="main">
-        <h1>Journal</h1>
-        <p>Notes on building and testing AI agents.</p>
-        <Writing heading="h2" />
+      <main className="wrap block-space field-notes" id="main">
+        <header>
+          <div>
+            <span className="label">Adithya S Nair / Blog</span>
+            <h1>
+              Field notes<span>.</span>
+            </h1>
+          </div>
+          <p>
+            What breaks when an AI agent has to remember a correction, recover from a crash, or pick up where
+            it left off? These are my notes from testing those edges.
+          </p>
+        </header>
+        {posts.map((p, i) => (
+          <article key={p.slug}>
+            <Link href={"/blog/" + p.slug}>
+              <div className="note-art">
+                <Image
+                  src={p.image}
+                  alt={p.imageAlt}
+                  fill
+                  loading={i === 0 ? "eager" : "lazy"}
+                  sizes="(max-width:760px) 90vw, 42vw"
+                />
+              </div>
+              <div>
+                <small>
+                  {p.category} · {p.readingTime}
+                </small>
+                <h2>{p.title}</h2>
+                <p>{p.description}</p>
+                <div className="byline">
+                  <time dateTime={p.published}>{p.publishedLabel}</time>
+                  <strong>
+                    Read essay <Arrow />
+                  </strong>
+                </div>
+              </div>
+            </Link>
+          </article>
+        ))}
       </main>
       <JournalFooter />
     </>
