@@ -81,6 +81,14 @@ for (const canonical of locations) {
     const v = JSON.parse(s.rawText);
     return v["@graph"] ?? [v];
   });
+  for (const node of schemas) {
+    for (const date of [node.dateModified, node.datePublished]) {
+      if (date) {
+        assert.match(date, /T[0-9:]+(Z|[+-]\d{2}:\d{2})$/, path + " missing time or timezone");
+        assert.ok(Number.isFinite(Date.parse(date)), path + " invalid timestamp");
+      }
+    }
+  }
   const person = schemas.find((node) => node["@type"] === "Person");
   assert.equal(person.name, name);
   assert.deepEqual(person.sameAs, data.person.sameAs);

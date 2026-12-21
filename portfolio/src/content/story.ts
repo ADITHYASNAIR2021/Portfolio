@@ -1,6 +1,6 @@
 export const siteUrl = "https://adithyasnair.vercel.app";
-export const updated = "2026-12-21";
-export const resumeUpdated = "2026-12-19";
+export const updated = "2026-12-21T15:18:15+05:30";
+export const resumeUpdated = "2026-12-19T22:15:18+05:30";
 export const profile = {
   name: "Adithya S Nair",
   role: "AI/ML Engineer & Researcher",

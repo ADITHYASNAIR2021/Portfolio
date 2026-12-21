@@ -1,5 +1,5 @@
-import {author} from "@/content/identity";
-import { profile,siteUrl } from "@/content/story";
+import { author } from "@/content/identity";
+import { profile, siteUrl } from "@/content/story";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: latestPost.description,
   keywords: ["durable AI agents", "agent runtime", "agentic workflows", "human in the loop", "AI evaluation", "MCP tasks"],
   alternates: { canonical: `/blog/${latestPost.slug}` },
-  authors: [{name:profile.name,url:siteUrl}],
+  authors: [{ name: profile.name, url: siteUrl }],
   openGraph: {
     title: latestPost.title,
     description: latestPost.description,
@@ -42,9 +42,10 @@ const articleSchema = {
   image: `${siteUrl}${latestPost.image}`,
   datePublished: `${latestPost.published}T09:00:00+05:30`,
   dateModified: latestPost.modified,
-  url:canonical, isPartOf:{"@id":siteUrl+"/blog#blog"},
+  url: canonical,
+  isPartOf: { "@id": siteUrl + "/blog#blog" },
   author,
-  publisher:author,
+  publisher: author,
   articleSection: "Agent Infrastructure",
   inLanguage: "en-IN",
   about: ["Durable AI agents", "Agent runtimes", "Human checkpoints", "AI evaluation"],

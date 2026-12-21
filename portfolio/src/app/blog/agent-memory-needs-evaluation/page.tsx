@@ -1,5 +1,5 @@
-import {author} from "@/content/identity";
-import { profile,siteUrl } from "@/content/story";
+import { author } from "@/content/identity";
+import { profile, siteUrl } from "@/content/story";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "LLM evaluation",
   ],
   alternates: { canonical: `/blog/${featuredPost.slug}` },
-  authors: [{name:profile.name,url:siteUrl}],
+  authors: [{ name: profile.name, url: siteUrl }],
   openGraph: {
     title: featuredPost.title,
     description: featuredPost.description,
@@ -49,9 +49,10 @@ const articleSchema = {
   image: `${siteUrl}${featuredPost.image}`,
   datePublished: `${featuredPost.published}T09:00:00+05:30`,
   dateModified: featuredPost.modified,
-  url:canonical, isPartOf:{"@id":siteUrl+"/blog#blog"},
+  url: canonical,
+  isPartOf: { "@id": siteUrl + "/blog#blog" },
   author,
-  publisher:author,
+  publisher: author,
   articleSection: "Agentic AI",
   inLanguage: "en-IN",
   about: ["AI agent memory", "Context engineering", "AI agent evaluation"],

@@ -349,7 +349,7 @@ export default function PortfolioExperience() {
             <small>
               Updated{" "}
               <time dateTime={updated}>
-                {new Date(updated).toLocaleDateString("en-GB", { timeZone: "UTC", dateStyle: "long" })}
+                {new Date(updated).toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", dateStyle: "long" })}
               </time>
             </small>
           </div>

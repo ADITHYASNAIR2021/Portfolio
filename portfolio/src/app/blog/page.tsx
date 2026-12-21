@@ -35,7 +35,8 @@ const blog = {
     image: siteUrl + p.image,
     headline: p.title,
     url: siteUrl + "/blog/" + p.slug,
-    datePublished: p.published,
+    datePublished: p.published + "T09:00:00+05:30",
+    dateModified: p.modified,
   })),
 };
 export default function Blog() {

@@ -7,7 +7,7 @@ export function GET() {
   const sections = [
     "# " + profile.name,
     profile.description,
-    "[Portfolio](" + d.url + ") · [Résumé](" + d.resume + ") · Updated " + d.updated,
+    "[Portfolio](" + d.url + ") · [Résumé](" + d.resume + ") · Updated " + d.updated.slice(0,10),
     "## Education",
     "[" + education.name + "](" + education.url + ") · " + education.location,
     ...education.degrees.map(
