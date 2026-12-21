@@ -15,13 +15,13 @@ export function JournalFooter() {
             </a>
           </div>
           <nav aria-label="Contact links">
-            <a href={profile.github}>
+            <a rel="me" href={profile.github}>
               GitHub <Arrow />
             </a>
-            <a href={profile.linkedin}>
+            <a rel="me" href={profile.linkedin}>
               LinkedIn <Arrow />
             </a>
-            <a href={profile.huggingface}>
+            <a rel="me" href={profile.huggingface}>
               Hugging Face <Arrow />
             </a>
             <a href={profile.resume} target="_blank" rel="noreferrer">
@@ -32,7 +32,8 @@ export function JournalFooter() {
         <div className="foot">
           <Brand />
           <span>Kottayam, Kerala · © 2026 Adithya S Nair</span>
-          <Link href="/blog">Journal</Link>
+          <Link href="/blog">Blog</Link>
+          <a href="/sitemap.xml">Sitemap</a>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

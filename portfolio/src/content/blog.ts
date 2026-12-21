@@ -4,6 +4,7 @@ export const featuredPost = {
   description:
     "An agent remembers a preference. Then you change your mind. How do you test whether it uses the correction on the next task?",
   published: "2026-08-03",
+  modified: "2026-12-20",
   publishedLabel: "August 3, 2026",
   readingTime: "12 min read",
   category: "Agentic AI",
@@ -17,6 +18,7 @@ export const latestPost = {
   description:
     "What happens if an agent crashes just after charging a card? A look at how to resume work without repeating a payment.",
   published: "2026-08-25",
+  modified: "2026-12-20",
   publishedLabel: "August 25, 2026",
   readingTime: "10 min read",
   category: "Agent Infrastructure",

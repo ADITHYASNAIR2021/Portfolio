@@ -1,3 +1,4 @@
+import { author } from "@/content/identity";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,10 +47,20 @@ export default async function Project({ params }: Props) {
         mainEntityOfPage: url,
         headline: p.name + " – " + p.category,
         description: p.summary,
-        author: { "@id": siteUrl + "/#person" },
+        author,
+        publisher: author,
+        url,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": siteUrl + "/#website" },
         dateModified: updated,
         image: siteUrl + cover,
-        about: { "@type": "CreativeWork", name: p.name, url: p.url, description: p.summary },
+        about: {
+          "@type": "CreativeWork",
+          name: p.name,
+          url: p.url,
+          description: p.summary,
+          keywords: p.stack,
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -89,7 +100,12 @@ export default async function Project({ params }: Props) {
               </span>
               <h1>{p.name}</h1>
               <p>{p.summary}</p>
-              <small>{p.period}</small>
+              <small>
+                {p.period} ·{" "}
+                <Link href="/#about" rel="author" className="body-link">
+                  {profile.name}
+                </Link>
+              </small>
               {p.url && (
                 <a className="button" target="_blank" rel="noreferrer" href={p.url}>
                   Visit {p.name} <Arrow />

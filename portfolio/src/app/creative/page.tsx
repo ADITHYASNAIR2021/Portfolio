@@ -4,6 +4,7 @@ import { featuredPost, latestPost } from "@/content/blog";
 import { college, experience, profile, projects, research, siteUrl } from "@/content/story";
 import { Orbit } from "./Orbit";
 import "./orbit.css";
+import { author } from "@/content/identity";
 
 const display = localFont({
   src: "../../fonts/ClashDisplay-Variable.woff2",
@@ -121,7 +122,8 @@ const schema = {
   name: title,
   description,
   url: siteUrl + "/creative",
-  author: { "@id": siteUrl + "/#person" },
+  author,
+  about: author,
   isPartOf: { "@id": siteUrl + "/#website" },
   mainEntity: {
     "@type": "ItemList",
@@ -147,7 +149,7 @@ export default function Space() {
           <h2>Index</h2>
           {entries.map((e) => (
             <a key={e.shot} href={e.href}>
-              {e.name}
+              {e.name} — {e.category}
             </a>
           ))}
           <a href={"mailto:" + profile.email}>{profile.email}</a>

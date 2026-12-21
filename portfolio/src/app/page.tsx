@@ -1,10 +1,12 @@
 import "./journey.css";
+import { author } from "@/content/identity";
 import type { Metadata } from "next";
 import PortfolioExperience from "@/components/PortfolioExperience";
 import { faq, profile, projects, research, siteUrl, updated } from "@/content/story";
 
-const title = profile.name + " | " + profile.role;
+const title = profile.name + " | " + profile.role + " in Kerala";
 export const metadata: Metadata = {
+  title: { absolute: title },
   alternates: { canonical: "/" },
   openGraph: {
     title,
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
 };
-const person = { "@id": siteUrl + "/#person" };
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -32,7 +34,11 @@ const schema = {
       url: siteUrl + "/",
       name: title,
       dateModified: updated,
-      mainEntity: person,
+      mainEntity: author,
+      description: profile.description,
+      primaryImageOfPage: siteUrl + profile.image,
+      inLanguage: "en-IN",
+      relatedLink: [siteUrl + "/blog", siteUrl + "/creative", siteUrl + profile.resume],
       isPartOf: { "@id": siteUrl + "/#website" },
       hasPart: projects.map((project) => ({
         "@type": "WebPage",
@@ -45,13 +51,16 @@ const schema = {
         "@id": siteUrl + "/#research",
         name: research.title + ": " + research.fullTitle,
         creativeWorkStatus: research.status,
-        author: person,
-        description: research.summary,
+        author,
+        description: research.summary + " " + research.result,
       },
     },
     {
       "@type": "FAQPage",
       "@id": siteUrl + "/#faq",
+      url: siteUrl + "/#faq",
+      isPartOf: { "@id": siteUrl + "/#profile" },
+      dateModified: updated,
       mainEntity: faq.map((item) => ({
         "@type": "Question",
         "@id": siteUrl + "/#" + item.id,

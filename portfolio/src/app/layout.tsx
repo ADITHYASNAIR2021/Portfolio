@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { college, profile, siteUrl } from "@/content/story";
+import { profile, siteUrl } from "@/content/story";
+import { person, website } from "@/content/identity";
 import "./globals.css";
 
 const body = localFont({
@@ -43,47 +44,10 @@ export const metadata: Metadata = {
   },
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
+  publisher: profile.name,
   verification: { google: "XY2vsY-mUzFjv9oOW52A2wv7BzsKVXxAIZABVJxDqdI" },
 };
-const graph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": siteUrl + "/#person",
-      name: profile.name,
-      url: siteUrl + "/",
-      image: siteUrl + profile.image,
-      jobTitle: "AI/ML Engineer",
-      description: profile.description,
-      email: "mailto:" + profile.email,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Kottayam",
-        addressRegion: "Kerala",
-        addressCountry: "IN",
-      },
-      knowsLanguage: ["Malayalam", "English", "Hindi"],
-      alumniOf: { "@type": "CollegeOrUniversity", name: college.name, url: college.url },
-      sameAs: [profile.github, profile.linkedin, profile.huggingface],
-      knowsAbout: [
-        "Medical image analysis",
-        "Retrieval-augmented generation",
-        "Large language models",
-        "Computational pathology",
-        "AI agent evaluation",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": siteUrl + "/#website",
-      url: siteUrl + "/",
-      name: profile.name,
-      publisher: { "@id": siteUrl + "/#person" },
-      inLanguage: "en-IN",
-    },
-  ],
-};
+const graph = { "@context": "https://schema.org", "@graph": [person, website] };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
@@ -91,6 +55,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={[body.variable, heading.variable, script.variable, malayalam.variable].join(" ")}
       data-scroll-behavior="smooth"
     >
+      <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Adithya S Nair · Field notes"
+          href={siteUrl + "/feed.xml"}
+        />
+        <link rel="describedby" type="application/json" href={siteUrl + "/profile.json"} />
+        <link rel="describedby" type="text/plain" href={siteUrl + "/llms.txt"} />
+        <link rel="me" href={profile.github} />
+        <link rel="me" href={profile.linkedin} />
+        <link rel="me" href={profile.huggingface} />
+      </head>
       <body id="top">
         <script
           type="application/ld+json"

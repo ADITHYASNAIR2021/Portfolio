@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/content/blog";
-import { profile, projects, siteUrl, updated } from "@/content/story";
+import { profile, projects, resumeUpdated, siteUrl, updated } from "@/content/story";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updated,
       images: [siteUrl + profile.image, siteUrl + "/images/adithya-avatar.webp"],
     },
+    { url: siteUrl + profile.resume, lastModified: resumeUpdated },
     {
       url: siteUrl + "/creative",
       lastModified: updated,
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl + "/blog", lastModified: updated },
     ...posts.map((p) => ({
       url: siteUrl + "/blog/" + p.slug,
-      lastModified: updated,
+      lastModified: p.modified,
       images: [siteUrl + p.image],
     })),
   ];

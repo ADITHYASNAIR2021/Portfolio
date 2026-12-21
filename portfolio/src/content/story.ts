@@ -1,10 +1,11 @@
 export const siteUrl = "https://adithyasnair.vercel.app";
-export const updated = "2026-12-20";
+export const updated = "2026-12-21";
+export const resumeUpdated = "2026-12-19";
 export const profile = {
   name: "Adithya S Nair",
   role: "AI/ML Engineer & Researcher",
   description:
-    "Adithya S Nair is an AI/ML engineer in Kerala, India. Explore his work on medical imaging at Doctreen, textbook retrieval in VidyaPath and SPARE research.",
+    "Adithya S Nair is an AI engineer and researcher from Kottayam, Kerala, India. His work includes medical imaging at Doctreen, SPARE and the VidyaPath study app.",
   email: "adithyasnair2021@gmail.com",
   github: "https://github.com/ADITHYASNAIR2021",
   linkedin: "https://www.linkedin.com/in/adithya-s-nair",
@@ -207,6 +208,19 @@ export const skillGroups = [
 ];
 
 export const faq = [
+  { id: "faq-identity", question: "Who is Adithya S Nair?", answer: profile.description },
+  {
+    id: "faq-education",
+    question: "Where did you study computer science?",
+    answer:
+      "I earned my BTech at Amrita Vishwa Vidyapeetham’s Amritapuri campus in 2025. I returned in July 2026 for my MTech in computer science with a focus on AI and machine learning.",
+  },
+  {
+    id: "faq-experience",
+    question: "What did you work on at Doctreen and CodrantLabs?",
+    answer:
+      "At Doctreen, I worked on medical imaging and radiology reports as an AI research intern and then an AI engineer. As an AI consultant at CodrantLabs, I helped build Malabar Coast’s ordering and reservation platform.",
+  },
   {
     id: "faq-availability",
     question: "What can we work on together?",

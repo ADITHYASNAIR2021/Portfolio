@@ -1,11 +1,12 @@
-import { updated } from "@/content/story";
+import {author} from "@/content/identity";
+import { profile,siteUrl } from "@/content/story";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JournalFooter, JournalHeader } from "@/components/JournalChrome";
 import { articleFaq, articleSections, featuredPost } from "@/content/blog";
 
-const canonical = `https://adithyasnair.vercel.app/blog/${featuredPost.slug}`;
+const canonical = `${siteUrl}/blog/${featuredPost.slug}`;
 
 export const metadata: Metadata = {
   title: featuredPost.title,
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     "LLM evaluation",
   ],
   alternates: { canonical: `/blog/${featuredPost.slug}` },
-  authors: [{ name: "Adithya S Nair", url: "https://adithyasnair.vercel.app" }],
+  authors: [{name:profile.name,url:siteUrl}],
   openGraph: {
     title: featuredPost.title,
     description: featuredPost.description,
@@ -45,11 +46,12 @@ const articleSchema = {
   mainEntityOfPage: canonical,
   headline: featuredPost.title,
   description: featuredPost.description,
-  image: `https://adithyasnair.vercel.app${featuredPost.image}`,
+  image: `${siteUrl}${featuredPost.image}`,
   datePublished: `${featuredPost.published}T09:00:00+05:30`,
-  dateModified: updated,
-  author: { "@id": "https://adithyasnair.vercel.app/#person" },
-  publisher: { "@id": "https://adithyasnair.vercel.app/#person" },
+  dateModified: featuredPost.modified,
+  url:canonical, isPartOf:{"@id":siteUrl+"/blog#blog"},
+  author,
+  publisher:author,
   articleSection: "Agentic AI",
   inLanguage: "en-IN",
   about: ["AI agent memory", "Context engineering", "AI agent evaluation"],
@@ -69,8 +71,8 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://adithyasnair.vercel.app" },
-    { "@type": "ListItem", position: 2, name: "Journal", item: "https://adithyasnair.vercel.app/blog" },
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: siteUrl + "/blog" },
     { "@type": "ListItem", position: 3, name: featuredPost.title, item: canonical },
   ],
 };
@@ -92,7 +94,7 @@ export default function AgentMemoryArticle() {
           <h1>{featuredPost.title}</h1>
           <p className="article-deck">{featuredPost.description}</p>
           <div className="article-meta">
-            <span>By Adithya S Nair</span><span>{featuredPost.publishedLabel}</span><span>{featuredPost.readingTime}</span><span>{featuredPost.category}</span>
+            <span>By <Link href="/" className="body-link" rel="author">{profile.name}</Link></span><span>{featuredPost.publishedLabel}</span><span>{featuredPost.readingTime}</span><span>{featuredPost.category}</span>
           </div>
         </header>
 

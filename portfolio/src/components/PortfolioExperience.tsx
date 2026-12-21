@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { college, experience, faq, profile, projects, research, smallerBuilds } from "@/content/story";
+import {
+  college,
+  experience,
+  faq,
+  profile,
+  projects,
+  research,
+  smallerBuilds,
+  updated,
+} from "@/content/story";
 import { posts } from "@/content/blog";
 import { Arrow } from "./Icons";
 import { Navigation } from "./Navigation";
@@ -53,8 +62,8 @@ function Intro() {
           </h1>
           <p className="role">{profile.role}</p>
           <p className="intro-text">
-            I build AI tools for radiologists and students. I’m based in Kerala, India, where I’m pursuing my
-            MTech in AI &amp; ML at Amrita.
+            I’m from Kottayam, Kerala, India. I build AI tools for radiologists and students, and I’m pursuing
+            my MTech in AI &amp; ML at Amrita.
           </p>
           <div className="actions">
             <a className="button" href="#journey">
@@ -220,7 +229,7 @@ function About() {
           reports and went on to build the services that generated them. One change to the way I formatted
           model inputs cut token use by nearly 40%.
         </p>
-        <h3>Education</h3>
+        <h3 id="education">Education</h3>
         <a className="campus-link" href={college.url} target="_blank" rel="noreferrer">
           <Image unoptimized src="/brands/amrita.webp" width={114} height={39} alt="" />
           <span>
@@ -239,7 +248,7 @@ function About() {
             <p>{d.detail}</p>
           </details>
         ))}
-        <h3>Experience</h3>
+        <h3 id="experience">Experience</h3>
         {experience.map((row) => (
           <details key={row.role}>
             <summary>
@@ -335,7 +344,15 @@ export default function PortfolioExperience() {
           <Writing />
         </section>
         <section className="wrap split block-space divided" id="faq">
-          <h2>Questions</h2>
+          <div>
+            <h2>Questions</h2>
+            <small>
+              Updated{" "}
+              <time dateTime={updated}>
+                {new Date(updated).toLocaleDateString("en-GB", { timeZone: "UTC", dateStyle: "long" })}
+              </time>
+            </small>
+          </div>
           <div>
             {faq.map((item) => (
               <details key={item.id} id={item.id}>

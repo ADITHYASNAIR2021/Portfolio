@@ -1,3 +1,4 @@
+import { author } from "@/content/identity";
 import type { Metadata } from "next";
 import { JournalHeader, JournalFooter } from "@/components/JournalChrome";
 import Image from "next/image";
@@ -24,9 +25,14 @@ const blog = {
   name: title,
   url: siteUrl + "/blog",
   description,
-  author: { "@id": siteUrl + "/#person" },
+  author,
+  isPartOf: { "@id": siteUrl + "/#website" },
   blogPost: posts.map((p) => ({
     "@type": "BlogPosting",
+    "@id": siteUrl + "/blog/" + p.slug + "#article",
+    author,
+    description: p.description,
+    image: siteUrl + p.image,
     headline: p.title,
     url: siteUrl + "/blog/" + p.slug,
     datePublished: p.published,
@@ -43,7 +49,12 @@ export default function Blog() {
       <main className="wrap block-space field-notes" id="main">
         <header>
           <div>
-            <span className="label">Adithya S Nair / Blog</span>
+            <span className="label">
+              Adithya S Nair / Blog ·{" "}
+              <a className="body-link" href="/feed.xml">
+                RSS
+              </a>
+            </span>
             <h1>
               Field notes<span>.</span>
             </h1>

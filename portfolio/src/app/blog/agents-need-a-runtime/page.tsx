@@ -1,18 +1,19 @@
-import { updated } from "@/content/story";
+import {author} from "@/content/identity";
+import { profile,siteUrl } from "@/content/story";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JournalFooter, JournalHeader } from "@/components/JournalChrome";
 import { latestPost, runtimeArticleSections } from "@/content/blog";
 
-const canonical = `https://adithyasnair.vercel.app/blog/${latestPost.slug}`;
+const canonical = `${siteUrl}/blog/${latestPost.slug}`;
 
 export const metadata: Metadata = {
   title: latestPost.title,
   description: latestPost.description,
   keywords: ["durable AI agents", "agent runtime", "agentic workflows", "human in the loop", "AI evaluation", "MCP tasks"],
   alternates: { canonical: `/blog/${latestPost.slug}` },
-  authors: [{ name: "Adithya S Nair", url: "https://adithyasnair.vercel.app" }],
+  authors: [{name:profile.name,url:siteUrl}],
   openGraph: {
     title: latestPost.title,
     description: latestPost.description,
@@ -38,11 +39,12 @@ const articleSchema = {
   mainEntityOfPage: canonical,
   headline: latestPost.title,
   description: latestPost.description,
-  image: `https://adithyasnair.vercel.app${latestPost.image}`,
+  image: `${siteUrl}${latestPost.image}`,
   datePublished: `${latestPost.published}T09:00:00+05:30`,
-  dateModified: updated,
-  author: { "@id": "https://adithyasnair.vercel.app/#person" },
-  publisher: { "@id": "https://adithyasnair.vercel.app/#person" },
+  dateModified: latestPost.modified,
+  url:canonical, isPartOf:{"@id":siteUrl+"/blog#blog"},
+  author,
+  publisher:author,
   articleSection: "Agent Infrastructure",
   inLanguage: "en-IN",
   about: ["Durable AI agents", "Agent runtimes", "Human checkpoints", "AI evaluation"],
@@ -52,8 +54,8 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://adithyasnair.vercel.app" },
-    { "@type": "ListItem", position: 2, name: "Journal", item: "https://adithyasnair.vercel.app/blog" },
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: siteUrl + "/blog" },
     { "@type": "ListItem", position: 3, name: latestPost.title, item: canonical },
   ],
 };
@@ -71,7 +73,7 @@ export default function AgentRuntimeArticle() {
           <h1>{latestPost.title}</h1>
           <p className="article-deck">{latestPost.description}</p>
           <div className="article-meta">
-            <span>By Adithya S Nair</span><span>{latestPost.publishedLabel}</span><span>{latestPost.readingTime}</span><span>{latestPost.category}</span>
+            <span>By <Link href="/" className="body-link" rel="author">{profile.name}</Link></span><span>{latestPost.publishedLabel}</span><span>{latestPost.readingTime}</span><span>{latestPost.category}</span>
           </div>
         </header>
 
