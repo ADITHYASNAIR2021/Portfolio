@@ -6,6 +6,8 @@ The homepage opens on the Kerala backwaters. Keep the skyline, portrait and gree
 
 The [MotionSites portfolio gallery](https://motionsites.ai/templates/portfolio) informed the emphasis on one portrait and oversized type. The site uses its own artwork, Satoshi, Fraunces, Caveat and Noto Sans Malayalam. Next serves the fonts locally. CSS controls the colours, spacing, entrance motion and reduced-motion behaviour in `src/app/globals.css`. Keep the name legible at the smallest width, leave room above the hair and check the position of the houseboat on phones.
 
+Caveat and Noto Sans Malayalam are small subsets in `src/fonts`. Caveat holds only the letters in “Hello, I’m Adithya S Nair” at weights 600 to 700, and Noto Sans Malayalam holds only “നമസ്കാരം” at weight 550. To use either font for other text, rebuild it with `fontTools.varLib.instancer` and `fontTools.subset` from the matching `@fontsource-variable` package.
+
 ## Content
 
 - Copy the current résumé to both `../Resume/Adithya_S_Nair_Resume.pdf` and `public/Adithya_S_Nair_Resume.pdf`. The December file describes VidyaPath as a study app with textbook retrieval, citation checks and an offline reading mode.

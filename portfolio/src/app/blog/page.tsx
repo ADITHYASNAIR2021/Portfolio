@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { JournalHeader, JournalFooter } from "@/components/JournalChrome";
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/Icons";
 import "./blog.css";
 import { posts } from "@/content/blog";
 import { siteUrl, profile } from "@/content/story";
@@ -85,9 +84,7 @@ export default function Blog() {
                 <p>{p.description}</p>
                 <div className="byline">
                   <time dateTime={p.published}>{p.publishedLabel}</time>
-                  <strong>
-                    Read essay <Arrow />
-                  </strong>
+                  <strong>Read essay</strong>
                 </div>
               </div>
             </Link>

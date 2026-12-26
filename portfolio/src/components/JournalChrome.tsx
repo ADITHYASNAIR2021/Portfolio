@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profile } from "@/content/story";
+import { profile, studio } from "@/content/story";
 import { Arrow, Brand } from "./Icons";
 export { Navigation as JournalHeader } from "./Navigation";
 
@@ -10,9 +10,7 @@ export function JournalFooter() {
         <div className="contact-line">
           <div>
             <h2>Get in touch</h2>
-            <a href={"mailto:" + profile.email}>
-              {profile.email} <Arrow />
-            </a>
+            <a href={"mailto:" + profile.email}>{profile.email}</a>
           </div>
           <nav aria-label="Contact links">
             <a rel="me" href={profile.github}>
@@ -32,6 +30,9 @@ export function JournalFooter() {
         <div className="foot">
           <Brand />
           <span>Kottayam, Kerala · © 2026 Adithya S Nair</span>
+          <span className="credit">
+            Made with <a href={studio.url}>{studio.domain}</a>
+          </span>
           <Link href="/blog">Blog</Link>
           <a href="/sitemap.xml">Sitemap</a>
           <a href="#top">Back to top ↑</a>

@@ -19,13 +19,23 @@ html.lenis body {
   background: var(--accent);
   pointer-events: none;
 }
+@supports (animation-timeline: scroll()) {
+  .reading-line {
+    animation: read linear both;
+    animation-timeline: scroll();
+  }
+  @keyframes read {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
 main section:focus:not(:focus-visible),
 footer:focus:not(:focus-visible) {
   outline: none;
 }
 .over-sky.raised {
-  background: color-mix(in srgb, var(--paper) 95%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--paper);
 }
 .over-sky .nav-bar nav {
   gap: clamp(1rem, 2.1vw, 2.15rem);
@@ -131,7 +141,11 @@ footer:focus:not(:focus-visible) {
   --available: calc(100svh - var(--nav));
   --step: clamp(510px, var(--available), 950px);
   background: #e0f2eb;
-  background-image: radial-gradient(ellipse at 30% 40%, #ffffff70, transparent 68%);
+  background-image: radial-gradient(
+    ellipse at 30% 40%,
+    #ffffff70,
+    transparent 68%
+  );
   transition: background-color 0.45s;
 }
 .journey[data-step="1"] {
@@ -158,41 +172,22 @@ footer:focus:not(:focus-visible) {
 .chapter h2 {
   font-size: clamp(2.55rem, 4.85vw, 5rem);
   line-height: 1;
-  letter-spacing: -0.048em;
+  letter-spacing: -0.035em;
 }
 .chapter .inline-link {
   margin-top: 1.2em;
 }
 .place {
   color: #9b401c;
-  font: 650 clamp(1.4rem, 2.1vw, 2rem)/1.12 var(--script);
-  margin-bottom: 0.52em;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin-bottom: 0.7em;
 }
 .chapter-still {
   width: 100%;
   max-height: calc(var(--step) - 4rem);
   object-fit: contain;
-}
-.journey[data-step] .journey-layout {
-  display: grid;
-  grid-template-columns: 52fr 43fr;
-  gap: 5%;
-  align-items: start;
-}
-.journey[data-step] .chapter {
-  display: flex;
-}
-.journey[data-step] .chapter-still {
-  display: none;
-}
-.journey[data-step] .stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: sticky;
-  top: var(--nav);
-  height: var(--step);
 }
 .model {
   width: min(100%, calc((var(--step) - 105px) / 0.85));
@@ -205,7 +200,12 @@ footer:focus:not(:focus-visible) {
   position: absolute;
   z-index: -1;
   inset: 58% 9% 6%;
-  background: radial-gradient(ellipse, #0f353752 4%, #08333f26 45%, transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    #0f353752 4%,
+    #08333f26 45%,
+    transparent 70%
+  );
   filter: blur(10px);
 }
 .model canvas,
@@ -229,8 +229,12 @@ footer:focus:not(:focus-visible) {
 [data-step="2"] .still[data-index="2"] {
   opacity: 1;
 }
+.model canvas,
+.model .still {
+  transition: opacity 0.3s;
+}
 .model:has([data-ready]) .still {
-  display: none;
+  opacity: 0 !important;
 }
 .stops {
   display: flex;
@@ -262,8 +266,10 @@ footer:focus:not(:focus-visible) {
   color: white;
   background: var(--ink);
 }
-.stops a:not([aria-current]):hover {
-  background: #1a374911;
+@media (hover: hover) and (pointer: fine) {
+  .stops a:not([aria-current]):hover {
+    background: #1a374911;
+  }
 }
 .parameter-chart {
   margin-top: 2rem;
@@ -318,29 +324,16 @@ footer:focus:not(:focus-visible) {
     padding-inline: 1.15rem;
   }
 }
+/* Upright tablets: shorter chapters, so the first island shows under the hero. */
 @media (min-width: 741px) and (max-width: 1100px) and (orientation: portrait) {
-  .journey[data-step] .stage {
-    top: calc(var(--nav) + (var(--available) - var(--step)) * 0.12);
+  .journey {
+    --step: clamp(520px, 76vw, 780px);
   }
 }
 @media (max-width: 740px) {
   .journey {
     --stage: clamp(235px, 40svh, 390px);
-    --step: clamp(370px, calc(var(--available) - var(--stage)), 500px);
-  }
-  .journey[data-step] .journey-layout {
-    display: block;
-  }
-  .journey[data-step] .stage {
-    height: var(--stage);
-    z-index: 2;
-    background: inherit;
-    width: calc(100% + 2 * var(--gutter));
-    margin-left: calc(-1 * var(--gutter));
-    padding-bottom: 10px;
-  }
-  .journey[data-step] .journey-layout {
-    background: inherit;
+    --step: clamp(340px, calc((var(--available) - var(--stage)) * 0.86), 440px);
   }
   .journey {
     background-image: none;
@@ -369,11 +362,6 @@ footer:focus:not(:focus-visible) {
   .chapter > div {
     max-width: 500px;
     margin: auto;
-  }
-  .journey[data-step] .chapter {
-    scroll-margin-top: var(--stage);
-    min-height: var(--step);
-    padding-block: 1.6rem 2.2rem;
   }
   .chapter h2 {
     font-size: clamp(2.15rem, 8vw, 2.7rem);
@@ -407,18 +395,11 @@ footer:focus:not(:focus-visible) {
   .actions .button {
     padding-inline: 0.95em;
   }
-  .work-jump svg {
-    display: none;
-  }
   .stops a {
     padding-inline: 0.72rem;
   }
   .journey {
     --stage: clamp(215px, 36svh, 300px);
-  }
-  .journey[data-step] .chapter {
-    padding-block: 1rem;
-    min-height: var(--step);
   }
   .chapter h2 {
     font-size: 1.92rem;
@@ -434,5 +415,64 @@ footer:focus:not(:focus-visible) {
   .reading-line,
   .reflections {
     display: none;
+  }
+}
+
+/* The sticky stage. Decided here, before first paint, so nothing shifts when the scripts
+   arrive. The condition mirrors the one in StoryMotion.tsx; everyone else reads static chapters. */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 550.02px) {
+  .journey[data-step] .journey-layout {
+    display: grid;
+    grid-template-columns: 52fr 43fr;
+    gap: 5%;
+    align-items: start;
+  }
+  .journey[data-step] .chapter {
+    display: flex;
+  }
+  .journey[data-step] .chapter-still {
+    display: none;
+  }
+  .journey[data-step] .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: var(--nav);
+    height: var(--step);
+  }
+  @media (min-width: 741px) and (max-width: 1100px) and (orientation: portrait) {
+    .journey[data-step] .stage {
+      top: calc(var(--nav) + (var(--available) - var(--step)) * 0.12);
+    }
+  }
+  @media (max-width: 740px) {
+    .journey[data-step] .journey-layout {
+      display: block;
+    }
+    .journey[data-step] .stage {
+      height: var(--stage);
+      z-index: 2;
+      background: inherit;
+      width: calc(100% + 2 * var(--gutter));
+      margin-left: calc(-1 * var(--gutter));
+      padding-bottom: 10px;
+    }
+    .journey[data-step] .journey-layout {
+      background: inherit;
+    }
+    .journey[data-step] .chapter {
+      scroll-margin-top: var(--stage);
+      min-height: var(--step);
+      padding-block: 1.6rem 2.2rem;
+    }
+  }
+  @media (max-width: 385px) {
+    .journey[data-step] .chapter {
+      padding-block: 1rem;
+      min-height: var(--step);
+    }
   }
 }

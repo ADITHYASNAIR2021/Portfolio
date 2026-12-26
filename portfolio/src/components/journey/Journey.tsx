@@ -1,4 +1,3 @@
-import { Arrow } from "../Icons";
 import { StoryMotion } from "./StoryMotion";
 import Image from "next/image";
 
@@ -34,7 +33,7 @@ const chapters = [
 
 export function Journey() {
   return (
-    <section id="journey" className="journey" aria-label="My story">
+    <section id="journey" className="journey" aria-label="My story" data-step="0">
       <div className="wrap journey-layout">
         <div className="stage">
           <div className="model">
@@ -54,7 +53,12 @@ export function Journey() {
           </div>
           <nav className="stops" aria-label="Story chapters">
             {chapters.map((chapter, i) => (
-              <a key={chapter.id} href={"#chapter-" + chapter.id} data-index={i}>
+              <a
+                key={chapter.id}
+                href={"#chapter-" + chapter.id}
+                data-index={i}
+                aria-current={i === 0 ? "step" : undefined}
+              >
                 <span>0{i + 1}</span> {chapter.label}
               </a>
             ))}
@@ -76,7 +80,7 @@ export function Journey() {
                 <h2>{chapter.title}</h2>
                 <p>{chapter.body}</p>
                 <a href={chapter.link} className="inline-link">
-                  {chapter.action} <Arrow down={chapter.link.startsWith("#")} />
+                  {chapter.action}
                 </a>
               </div>
             </article>

@@ -1,59 +1,104 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useMotionValue } from "framer-motion";
+
+const intents = ["wheel", "touchstart", "keydown", "pointerdown", "scroll"] as const;
 
 export function StoryMotion() {
   const marker = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 230, damping: 35, mass: 0.5 });
-  const x = useMotionValue(0),
-    y = useMotionValue(0);
-  const mx = useSpring(x, { stiffness: 55, damping: 12 }),
-    my = useSpring(y, { stiffness: 55, damping: 12 });
   useEffect(() => {
     const section = marker.current?.parentElement;
     if (!section) return;
     const avatar = document.querySelector<HTMLElement>(".avatar img");
     const hero = document.querySelector<HTMLElement>(".hero");
-    const query = matchMedia("(prefers-reduced-motion: reduce), (max-height: 550px)");
-    function point(event: PointerEvent) {
-      if (query.matches || event.pointerType !== "mouse") return;
-      x.set((event.clientX / innerWidth - 0.5) * 19);
-      y.set((event.clientY / innerHeight - 0.5) * 10);
-    }
-    function reset() {
-      x.set(0);
-      y.set(0);
-    }
-    hero?.addEventListener("pointermove", point);
-    hero?.addEventListener("pointerleave", reset);
-    function shift() {
-      if (avatar) avatar.style.translate = query.matches ? "" : mx.get() + "px " + my.get() + "px";
-    }
-    const offX = mx.on("change", shift),
-      offY = my.on("change", shift);
+    const still = matchMedia("(prefers-reduced-motion: reduce), (max-height: 550px)");
+    const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+    let unmounted = false;
+
+    // The layout is pure CSS, so the scroll code can wait for a first gesture or an idle moment.
     let cancel = () => {};
     function setup() {
       cancel();
-      reset();
-      shift();
+      if (still.matches) return;
       let disposed = false;
       let cleanup = () => {};
-      cancel = () => {
-        disposed = true;
-        cleanup();
-      };
-      if (!query.matches)
+      let idle = 0;
+      const start = () => {
+        disarm();
         import("./scroll")
           .then(({ startScroll }) => {
             if (!disposed) cleanup = startScroll(section!);
           })
           .catch(() => {
-            /* The page also works with native scrolling. */
+            // Drop to the static chapters. Native scrolling still works.
+            delete section!.dataset.step;
           });
+      };
+      const wait = () => {
+        idle = window.requestIdleCallback
+          ? window.requestIdleCallback(start, { timeout: 2500 })
+          : window.setTimeout(start, 600);
+      };
+      function disarm() {
+        for (const type of intents) window.removeEventListener(type, start);
+        window.removeEventListener("load", wait);
+        if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+        else clearTimeout(idle);
+      }
+      for (const type of intents) window.addEventListener(type, start, { passive: true });
+      if (document.readyState === "complete") wait();
+      else window.addEventListener("load", wait, { once: true });
+      cancel = () => {
+        disposed = true;
+        disarm();
+        cleanup();
+      };
     }
     setup();
+    still.addEventListener("change", setup);
+
+    // Only a mouse can lean the portrait, so touch devices never download the springs.
+    let relax = () => {};
+    function lean() {
+      if (still.matches || !mouse.matches || !hero || !avatar) return;
+      hero.removeEventListener("pointermove", lean);
+      import("framer-motion/dom")
+        .then(({ motionValue, springValue }) => {
+          if (unmounted) return;
+          const x = motionValue(0),
+            y = motionValue(0);
+          const spring = { stiffness: 55, damping: 12 };
+          const sx = springValue(x, spring),
+            sy = springValue(y, spring);
+          const shift = () => {
+            avatar.style.translate = sx.get() + "px " + sy.get() + "px";
+          };
+          const off = [sx.on("change", shift), sy.on("change", shift)];
+          const point = (event: PointerEvent) => {
+            const rest = still.matches || event.pointerType !== "mouse";
+            x.set(rest ? 0 : (event.clientX / innerWidth - 0.5) * 19);
+            y.set(rest ? 0 : (event.clientY / innerHeight - 0.5) * 10);
+          };
+          const reset = () => {
+            x.set(0);
+            y.set(0);
+          };
+          hero.addEventListener("pointermove", point);
+          hero.addEventListener("pointerleave", reset);
+          relax = () => {
+            off.forEach((stop) => stop());
+            sx.destroy();
+            sy.destroy();
+            hero.removeEventListener("pointermove", point);
+            hero.removeEventListener("pointerleave", reset);
+            avatar.style.translate = "";
+          };
+        })
+        .catch(() => {
+          /* The portrait simply stays still. */
+        });
+    }
+    hero?.addEventListener("pointermove", lean);
+
     // Hash navigation can run before the mobile layout and local fonts settle.
     // Align once on arrival and leave manual scrolling and history restores alone.
     const hash = location.hash;
@@ -83,24 +128,14 @@ export function StoryMotion() {
         });
       });
     }
-    query.addEventListener("change", setup);
     return () => {
+      unmounted = true;
       cancelLanding();
       cancel();
-      query.removeEventListener("change", setup);
-      offX();
-      offY();
-      hero?.removeEventListener("pointermove", point);
-      hero?.removeEventListener("pointerleave", reset);
-      if (avatar) avatar.style.translate = "";
+      relax();
+      still.removeEventListener("change", setup);
+      hero?.removeEventListener("pointermove", lean);
     };
-  }, [x, y, mx, my]);
-  return (
-    <motion.div
-      ref={marker}
-      aria-hidden="true"
-      className="reading-line"
-      style={{ scaleX: reduced ? scrollYProgress : progress }}
-    />
-  );
+  }, []);
+  return <div ref={marker} aria-hidden="true" className="reading-line" />;
 }

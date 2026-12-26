@@ -148,10 +148,7 @@ export default async function Project({ params }: Props) {
           )}
         </article>
         <Link href={"/work/" + next.slug} className="next-project">
-          Next project{" "}
-          <strong>
-            {next.name} <Arrow />
-          </strong>
+          Next project <strong>{next.name}</strong>
         </Link>
       </main>
       <JournalFooter />

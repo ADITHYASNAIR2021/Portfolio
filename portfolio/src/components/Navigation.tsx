@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Arrow, Brand } from "./Icons";
+import { Brand } from "./Icons";
 
 const links = [
   ["My story", "journey"],
@@ -72,7 +72,7 @@ export function Navigation({ home = false }: { home?: boolean }) {
       href={home ? "#contact" : "/#contact"}
       onClick={() => dialog.current?.close()}
     >
-      Get in touch <Arrow />
+      Get in touch
     </a>
   );
   return (

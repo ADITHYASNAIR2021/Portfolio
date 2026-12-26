@@ -1,4 +1,4 @@
-import { college, profile, siteUrl } from "./story";
+import { college, profile, siteUrl, studio } from "./story";
 
 // Keep a self-contained byline for clients that only parse the article script.
 export const author = {
@@ -47,5 +47,11 @@ export const website = {
   url: siteUrl + "/",
   name: profile.name,
   publisher: { "@id": author["@id"] },
+  creator: {
+    "@type": "Organization",
+    "@id": studio.url + "#organization",
+    name: studio.name,
+    url: studio.url,
+  },
   inLanguage: "en-IN",
 };
