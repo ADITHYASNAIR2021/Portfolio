@@ -17,7 +17,9 @@ class Kit {
   private parts: T.BufferGeometry[] = [];
   add(geo: T.BufferGeometry, hex: number, pos: Point, rot: Point = [0, 0, 0]) {
     const part = geo.index ? geo.toNonIndexed() : geo;
-    part.applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...rot))).translate(...pos);
+    part
+      .applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...rot)))
+      .translate(...pos);
     const color = new T.Color(hex);
     const count = part.getAttribute("position").count;
     const rgb = new Float32Array(count * 3);
@@ -27,12 +29,25 @@ class Kit {
     this.parts.push(part);
   }
   box(size: Point, hex: number, pos: Point, r = 0, rot?: Point) {
-    this.add(r ? new RoundedBoxGeometry(...size, 1, r) : new T.BoxGeometry(...size), hex, pos, rot);
+    this.add(
+      r ? new RoundedBoxGeometry(...size, 1, r) : new T.BoxGeometry(...size),
+      hex,
+      pos,
+      rot,
+    );
   }
   ball(size: Point, hex: number, pos: Point, rot?: Point) {
     this.add(new T.SphereGeometry(1, 12, 9).scale(...size), hex, pos, rot);
   }
-  cylinder(radius: number, h: number, hex: number, pos: Point, rot?: Point, bottom = radius, n = 32) {
+  cylinder(
+    radius: number,
+    h: number,
+    hex: number,
+    pos: Point,
+    rot?: Point,
+    bottom = radius,
+    n = 32,
+  ) {
     this.add(new T.CylinderGeometry(radius, bottom, h, n), hex, pos, rot);
   }
   rod(a: Point, b: Point, r: number, hex: number) {
@@ -40,7 +55,12 @@ class Kit {
       end = new T.Vector3(...b);
     const delta = end.clone().sub(start);
     const shaft = new T.CylinderGeometry(r, r, delta.length(), 8);
-    shaft.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), delta.normalize()));
+    shaft.applyQuaternion(
+      new T.Quaternion().setFromUnitVectors(
+        new T.Vector3(0, 1, 0),
+        delta.normalize(),
+      ),
+    );
     this.add(shaft, hex, start.lerp(end, 0.5).toArray());
   }
   ring(r: number, t: number, color: number, pos: Point, rot?: Point) {
@@ -52,7 +72,11 @@ class Kit {
     this.parts = [];
     const mesh = new T.Mesh(
       geometry,
-      new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: T.DoubleSide }),
+      new T.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.8,
+        side: T.DoubleSide,
+      }),
     );
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -68,15 +92,25 @@ function plinth(surface: number, rim: number) {
   return k;
 }
 
-function palm(k: Kit, x: number, z: number, h: number, lean: number) {
-  const trunk = (t: number): Point => [x + lean * (t * 1.7 - t * t * 0.7), 0.12 + t * h, z + 0.23 * t * t];
+function* palm(k: Kit, x: number, z: number, h: number, lean: number) {
+  const trunk = (t: number): Point => [
+    x + lean * (t * 1.7 - t * t * 0.7),
+    0.12 + t * h,
+    z + 0.23 * t * t,
+  ];
   for (let j = 0; j < 13; j++)
-    k.rod(trunk(j / 13), trunk((j + 1) / 13), 0.096 - (0.038 * j) / 13, j % 3 === 0 ? 0x91542b : 0x71432d);
+    k.rod(
+      trunk(j / 13),
+      trunk((j + 1) / 13),
+      0.096 - (0.038 * j) / 13,
+      j % 3 === 0 ? 0x91542b : 0x71432d,
+    );
   const [cx, cy, cz] = trunk(1);
   for (let i = 0; i < 11; i++) {
     const a = i * 2.4,
       l = h * (0.36 + 0.055 * Math.sin(i)),
       lift = i % 3 === 0 ? 1.15 : 0.56;
+    yield;
     // Each frond has a curved spine and a row of tapered leaflets on either side.
     const spine = (t: number, side = 0, drop = 0): Point => [
       cx + l * (t * Math.cos(a) - side * Math.sin(a)),
@@ -110,12 +144,12 @@ function palm(k: Kit, x: number, z: number, h: number, lean: number) {
     ]);
 }
 
-function backwaters() {
+function* backwaters() {
   const k = plinth(0x47caca, 0x198d99);
   k.ball([2.66, 0.27, 1.26], 0x99b946, [0, 0.005, -1.17]);
-  palm(k, -2, -0.68, 2.8, -0.19);
-  palm(k, -1.64, -1.13, 2.25, 0.39);
-  palm(k, 1.64, -1.04, 2.95, 0.42);
+  yield* palm(k, -2, -0.68, 2.8, -0.19);
+  yield* palm(k, -1.64, -1.13, 2.25, 0.39);
+  yield* palm(k, 1.64, -1.04, 2.95, 0.42);
   for (let i = 0; i < 24; i++) {
     const a = i * 2.4;
     k.ball([0.32, 0.21 + (i % 4) * 0.06, 0.3], greens[i % 4], [
@@ -124,10 +158,15 @@ function backwaters() {
       -1.2 + 0.64 * Math.sin(a),
     ]);
   }
+  yield;
   // A tiled verandah on the far bank.
   k.box([1.88, 1.03, 1.08], white, [0.08, 0.79, -1.16]);
   for (const side of [-1, 1]) {
-    k.box([2.36, 0.12, 0.96], red, [0.08, 1.48, -1.16 + 0.41 * side], 0, [side * 0.49, 0, 0]);
+    k.box([2.36, 0.12, 0.96], red, [0.08, 1.48, -1.16 + 0.41 * side], 0, [
+      side * 0.49,
+      0,
+      0,
+    ]);
     for (let i = 0; i < 23; i++)
       k.rod(
         [i * 0.1 - 1.02, 1.77, -1.16],
@@ -136,7 +175,12 @@ function backwaters() {
         i % 2 ? 0xff7138 : 0xdb5022,
       );
     k.box([0.38, 0.47, 0.06], teal, [0.08 + 0.57 * side, 0.83, -0.607]);
-    k.rod([0.08 + 0.92 * side, 0.24, -0.43], [0.08 + 0.92 * side, 1.31, -0.43], 0.048, wood);
+    k.rod(
+      [0.08 + 0.92 * side, 0.24, -0.43],
+      [0.08 + 0.92 * side, 1.31, -0.43],
+      0.048,
+      wood,
+    );
   }
   k.box([0.4, 0.84, 0.05], wood, [0.08, 0.69, -0.604]);
   k.box([2.04, 0.16, 1.42], 0xd79357, [0.08, 0.24, -1]);
@@ -144,9 +188,15 @@ function backwaters() {
     const x = Math.sin(i * 143.84) * 2.7,
       z = 0.08 + ((i * 73) % 57) / 21;
     if (x * x + z * z < 7.45)
-      k.ball([0.07 + (i % 4) * 0.048, 0.009, 0.022], i % 3 ? 0xb2f5de : 0x228d9c, [x, 0.012, z]);
+      k.ball(
+        [0.07 + (i % 4) * 0.048, 0.009, 0.022],
+        i % 3 ? 0xb2f5de : 0x228d9c,
+        [x, 0.012, z],
+      );
   }
+  yield;
   const bank = k.bake();
+  yield;
   const b = new Kit();
   // Kettuvallam with a swept wooden hull and ribbed, arched coir roof.
   b.ball([2.02, 0.28, 0.54], 0x452720, [0, 0.12, 0]);
@@ -176,13 +226,15 @@ function backwaters() {
       [-1.53 + i * 0.205, 0.86, 0],
       [0, half, 0],
     );
-  for (const s of [-1, 1]) b.rod([1.27, 0.33, s * 0.29], [1.27, 0.88, s * 0.29], 0.027, wood);
+  for (const s of [-1, 1])
+    b.rod([1.27, 0.33, s * 0.29], [1.27, 0.88, s * 0.29], 0.027, wood);
+  yield;
   const boat = b.bake();
   boat.position.set(0, 0, 1.02);
   return { base: bank, detail: boat };
 }
 
-function radiology() {
+function* radiology() {
   const k = plinth(0x9cdbda, teal);
   // Open bore, inner lining and scanner controls.
   const center: Point = [-0.24, 1.48, -0.77];
@@ -203,6 +255,7 @@ function radiology() {
         [half, 0, 0],
       );
   }
+  yield;
   k.box([0.87, 0.14, 1.55], ink, [-0.24, 0.09, 1.32], 0.065);
   k.box([0.66, 0.67, 1.32], 0xfbf6e8, [-0.24, 0.46, 1.32], 0.1);
   k.box([0.95, 0.17, 2.84], 0xf4fafa, [-0.24, 0.82, 0.93], 0.07);
@@ -223,15 +276,17 @@ function radiology() {
     );
   const b = new Kit();
   b.ring(0.55, 0.027, 0x31ece7, [0, 0, 0]);
+  yield;
   const beam = b.bake();
   beam.position.set(-0.24, 1.48, -0.12);
   return { base: k.bake(), detail: beam };
 }
 
-function study() {
+function* study() {
   const k = plinth(0xffcf79, 0xd07138);
   for (const x of [-1.87, 1.87])
-    for (const z of [-1.21, 0.88]) k.rod([x, 0, z], [x * 0.94, 1.12, z * 0.92], 0.096, wood);
+    for (const z of [-1.21, 0.88])
+      k.rod([x, 0, z], [x * 0.94, 1.12, z * 0.92], 0.096, wood);
   k.box([4.33, 0.18, 2.67], 0xc06a32, [0, 1.1, -0.15], 0.09);
   k.box([4.32, 0.1, 2.65], 0xffbf69, [0, 1.2, -0.15], 0.045);
   // Laptop and keyboard.
@@ -239,10 +294,21 @@ function study() {
   k.box([1.88, 0.05, 1.22], 0x9ac7ce, [-0.12, 1.37, 0], 0.03);
   for (let i = 0; i < 10; i++)
     for (let j = 0; j < 4; j++)
-      k.box([0.143, 0.02, 0.107], ink, [-0.86 + i * 0.167, 1.403, -0.46 + j * 0.14]);
+      k.box([0.143, 0.02, 0.107], ink, [
+        -0.86 + i * 0.167,
+        1.403,
+        -0.46 + j * 0.14,
+      ]);
+  yield;
   k.box([0.52, 0.02, 0.26], 0x6095ac, [-0.12, 1.405, 0.36]);
   k.box([1.92, 1.32, 0.12], ink, [-0.12, 2.01, -0.65], 0.07, [-0.12, 0, 0]);
-  k.box([1.75, 1.15, 0.03], 0xfff7de, [-0.12, 2.01, -0.585], 0.02, [-0.12, 0, 0]);
+  k.box(
+    [1.75, 1.15, 0.03],
+    0xfff7de,
+    [-0.12, 2.01, -0.585],
+    0.02,
+    [-0.12, 0, 0],
+  );
   k.box([0.31, 1.15, 0.03], teal, [-0.84, 2.01, -0.56], 0, [-0.12, 0, 0]);
   for (let i = 0; i < 6; i++)
     k.box(
@@ -253,9 +319,15 @@ function study() {
     );
   for (let i = 0; i < 3; i++) {
     const x = 1.45 - i * 0.045;
-    k.box([0.86, 0.184, 0.87], [teal, red, 0x355890][i], [x, 1.34 + i * 0.19, -0.44], 0.025);
+    k.box(
+      [0.86, 0.184, 0.87],
+      [teal, red, 0x355890][i],
+      [x, 1.34 + i * 0.19, -0.44],
+      0.025,
+    );
     k.box([0.8, 0.12, 0.88], white, [x + 0.025, 1.34 + i * 0.19, -0.433]);
   }
+  yield;
   k.cylinder(0.27, 0.42, red, [-1.57, 1.46, -0.79], undefined, 0.205);
   k.cylinder(0.247, 0.03, wood, [-1.57, 1.675, -0.79]);
   for (let i = 0; i < 10; i++) {
@@ -263,7 +335,11 @@ function study() {
     k.ball(
       [0.11, 0.37, 0.085],
       greens[i % 4],
-      [-1.57 + 0.19 * Math.cos(a), 1.91 + (i % 3) * 0.087, -0.79 + 0.19 * Math.sin(a)],
+      [
+        -1.57 + 0.19 * Math.cos(a),
+        1.91 + (i % 3) * 0.087,
+        -0.79 + 0.19 * Math.sin(a),
+      ],
       [0, -a, -0.74],
     );
   }
@@ -275,6 +351,7 @@ function study() {
   b.rod([-0.38, 0, 0], [0.33, 0, 0], 0.045, gold);
   b.rod([0.33, 0, 0], [0.42, 0, 0], 0.045, red);
   b.cylinder(0.046, 0.13, ink, [-0.44, 0, 0], [0, 0, -half], 0);
+  yield;
   const pencil = b.bake();
   pencil.position.set(-1.52, 1.39, 0.52);
   pencil.rotation.y = -1.24;

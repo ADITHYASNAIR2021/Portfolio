@@ -16,18 +16,19 @@ const heading = localFont({
   weight: "100 900",
   display: "swap",
 });
+// Subsets: the signature and greeting, and the one Malayalam word in the hero.
+// Rebuild them (docs/portfolio-refresh.md) before using either font for new text.
 const script = localFont({
   variable: "--font-script",
-  src: "../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
-  weight: "400 700",
+  src: "../fonts/Caveat-Signature.woff2",
+  weight: "600 700",
   display: "swap",
 });
 const malayalam = localFont({
   variable: "--font-malayalam",
-  src: "../../node_modules/@fontsource-variable/noto-sans-malayalam/files/noto-sans-malayalam-malayalam-wght-normal.woff2",
-  weight: "100 900",
+  src: "../fonts/NotoSansMalayalam-Greeting.woff2",
+  weight: "550",
   display: "swap",
-  preload: false,
 });
 const title = profile.name + " | " + profile.role;
 export const viewport: Viewport = { themeColor: "#d7ebf4", colorScheme: "light" };

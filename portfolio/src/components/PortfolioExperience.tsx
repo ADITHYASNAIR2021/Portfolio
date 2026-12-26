@@ -25,7 +25,7 @@ function Intro() {
         src="/images/kerala-backwaters.webp"
         alt=""
         fill
-        sizes="(max-width:700px) 890px, 100vw"
+        sizes="(max-width:700px) 400px, (orientation:portrait) 240vw, 100vw"
         loading="eager"
         fetchPriority="high"
       />
@@ -62,17 +62,22 @@ function Intro() {
           </h1>
           <p className="role">{profile.role}</p>
           <p className="intro-text">
-            I’m from Kottayam, Kerala, India. I build AI tools for radiologists and students, and I’m pursuing
-            my MTech in AI &amp; ML at Amrita.
+            I’m from Kottayam, Kerala, India. I build AI tools for radiologists
+            and students, and I’m pursuing my MTech in AI &amp; ML at Amrita.
           </p>
           <div className="actions">
             <a className="button" href="#journey">
               My story <Arrow down />
             </a>
-            <a className="resume work-jump" href="#work">
-              View work <Arrow down />
+            <a className="resume" href="#work">
+              View work
             </a>
-            <a className="resume" href={profile.resume} target="_blank" rel="noreferrer">
+            <a
+              className="resume"
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+            >
               Résumé <Arrow />
             </a>
           </div>
@@ -104,7 +109,6 @@ function Intro() {
 function Work() {
   return (
     <section className="wrap block-space work" id="work">
-      <p className="place">From my desk</p>
       <h2>
         Selected work
         <svg aria-hidden="true" viewBox="0 0 157 15" fill="none">
@@ -118,44 +122,44 @@ function Work() {
         </svg>
       </h2>
       <div className="project-grid">
-        {projects.map((p) => (
-          <article key={p.slug} className="project">
-            <Link className="case-link" href={"/work/" + p.slug}>
-              <div className="cover">
+        {projects.map((p, i) => (
+          <article
+            key={p.slug}
+            className={"project" + (i === 0 ? " featured" : "")}
+          >
+            <div className="cover">
+              <Image
+                src={"/images/" + p.slug + ".webp"}
+                width={971}
+                height={531}
+                sizes="(max-width:700px) 92vw, (max-width:1400px) 56vw, 740px"
+                alt=""
+              />
+              {i === 0 && p.preview && (
                 <Image
-                  src={"/images/" + p.slug + ".webp"}
-                  width={971}
-                  height={531}
-                  sizes="(max-width:700px) 92vw, (max-width:1400px) 30vw, 410px"
-                  alt=""
+                  className="print"
+                  src={p.preview}
+                  width={2048}
+                  height={1090}
+                  sizes="(max-width:700px) 80vw, 640px"
+                  alt={p.alt}
                 />
-              </div>
-              <div className="project-title">
-                <h3>{p.name}</h3>
-                <Arrow />
-              </div>
+              )}
+            </div>
+            <div className="project-copy">
+              <h3>
+                <Link href={"/work/" + p.slug}>{p.name}</Link>
+              </h3>
               <p>{p.summary}</p>
-            </Link>
-            <div className="project-actions">
-              {p.url && (
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  <Image
-                    unoptimized
-                    src={"/brands/" + p.logo + ".webp"}
-                    className={"org-mark " + p.logo}
-                    alt=""
-                    width={30}
-                    height={30}
-                  />
-                  Visit {p.name}
-                  <Arrow />
-                </a>
-              )}
-              {!p.url && (
-                <Link href={"/work/" + p.slug}>
-                  Read case study <Arrow />
-                </Link>
-              )}
+              <div className="project-actions">
+                <span aria-hidden="true">Read case study</span>
+                {p.url && (
+                  <a href={p.url} target="_blank" rel="noreferrer">
+                    Visit {p.name}
+                    <Arrow />
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         ))}
@@ -222,16 +226,33 @@ function About() {
         <h2>About me</h2>
         <p>
           I spent a year and a half working remotely with{" "}
-          <a className="body-link" href={experience[1].url} target="_blank" rel="noreferrer">
+          <a
+            className="body-link"
+            href={experience[1].url}
+            target="_blank"
+            rel="noreferrer"
+          >
             Doctreen
           </a>
-          ’s team in Montpellier, France. I started out testing how different language models handled medical
-          reports and went on to build the services that generated them. One change to the way I formatted
-          model inputs cut token use by nearly 40%.
+          ’s team in Montpellier, France. I started out testing how different
+          language models handled medical reports and went on to build the
+          services that generated them. One change to the way I formatted model
+          inputs cut token use by nearly 40%.
         </p>
         <h3 id="education">Education</h3>
-        <a className="campus-link" href={college.url} target="_blank" rel="noreferrer">
-          <Image unoptimized src="/brands/amrita.webp" width={114} height={39} alt="" />
+        <a
+          className="campus-link"
+          href={college.url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Image
+            unoptimized
+            src="/brands/amrita.webp"
+            width={114}
+            height={39}
+            alt=""
+          />
           <span>
             {college.name}
             <small>{college.location}</small>
@@ -268,7 +289,12 @@ function About() {
               <small>{row.period}</small>
             </summary>
             <p>{row.note}</p>
-            <a className="inline-link" href={row.url} target="_blank" rel="noreferrer">
+            <a
+              className="inline-link"
+              href={row.url}
+              target="_blank"
+              rel="noreferrer"
+            >
               {row.company} <Arrow />
             </a>
           </details>
@@ -280,47 +306,66 @@ function About() {
 }
 function Community() {
   return (
-    <section id="community" className="wrap split block-space divided">
-      <h2>Community</h2>
-      <div>
-        <h3>ACM at Amritapuri</h3>
-        <p>
-          I joined as a student member in 2022, mentored the AI Club and spent a year and a half as
-          chairperson. Our chapter grew to over 200 members and we ran national hackathons. I now serve on the
-          Advisory Council.
-        </p>
-        <details>
-          <summary>Talks, events &amp; school visits</summary>
-          <p>
-            In August 2026, I spoke at the launch of the LBSITW ACM-W chapter in Trivandrum. My session,
-            “Beyond the Classroom”, covered applied AI, product development and the move from campus to
-            industry.
+    <section id="community" className="community">
+      <div className="wrap block-space">
+        <h2>Community</h2>
+        <div className="community-story">
+          <h3>ACM at Amritapuri</h3>
+          <p className="statement">
+            I joined as a student member in 2022, mentored the AI Club and spent
+            a year and a half as chairperson. Our chapter grew to over 200
+            members and we ran national hackathons. I now serve on the Advisory
+            Council.
           </p>
-          <p>
-            Closer to home, I taught an introduction to AI at Sreyas Public School in Kottayam through
-            Decoding AI. I also coordinated the ICPC Asia West Regional Finals on campus and helped with
-            logistics for Vidyut.
-          </p>
-        </details>
+          <details>
+            <summary>Talks, events &amp; school visits</summary>
+            <p>
+              In August 2026, I spoke at the launch of the LBSITW ACM-W chapter
+              in Trivandrum. My session, “Beyond the Classroom”, covered applied
+              AI, product development and the move from campus to industry.
+            </p>
+            <p>
+              Closer to home, I taught an introduction to AI at Sreyas Public
+              School in Kottayam through Decoding AI. I also coordinated the
+              ICPC Asia West Regional Finals on campus and helped with logistics
+              for Vidyut.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
   );
 }
-export function Writing({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
+function Journal() {
   return (
-    <div className="writing">
-      {posts.map((post) => (
-        <Link href={"/blog/" + post.slug} key={post.slug}>
-          <small>
-            <time dateTime={post.published}>{post.publishedLabel}</time> · {post.readingTime}
-          </small>
-          <Heading>
-            {post.title} <Arrow />
-          </Heading>
-          <p>{post.description}</p>
+    <section id="journal" className="wrap block-space">
+      <div className="journal-heading">
+        <h2>Journal</h2>
+        <Link className="inline-link" href="/blog">
+          All writing
         </Link>
-      ))}
-    </div>
+      </div>
+      <div className="writing">
+        {posts.map((post) => (
+          <Link href={"/blog/" + post.slug} key={post.slug}>
+            <div className="writing-art">
+              <Image
+                src={post.image}
+                alt=""
+                fill
+                sizes="(max-width:700px) 90vw, 45vw"
+              />
+            </div>
+            <small>
+              <time dateTime={post.published}>{post.publishedLabel}</time> ·{" "}
+              {post.readingTime}
+            </small>
+            <h3>{post.title}</h3>
+            <p>{post.description}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 export default function PortfolioExperience() {
@@ -334,22 +379,17 @@ export default function PortfolioExperience() {
         <Research />
         <About />
         <Community />
-        <section id="journal" className="wrap split block-space divided">
-          <div>
-            <h2>Journal</h2>
-            <Link className="inline-link" href="/blog">
-              All writing <Arrow />
-            </Link>
-          </div>
-          <Writing />
-        </section>
+        <Journal />
         <section className="wrap split block-space divided" id="faq">
           <div>
             <h2>Questions</h2>
             <small>
               Updated{" "}
               <time dateTime={updated}>
-                {new Date(updated).toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", dateStyle: "long" })}
+                {new Date(updated).toLocaleDateString("en-GB", {
+                  timeZone: "Asia/Kolkata",
+                  dateStyle: "long",
+                })}
               </time>
             </small>
           </div>

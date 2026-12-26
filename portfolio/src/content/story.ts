@@ -14,6 +14,9 @@ export const profile = {
   image: "/images/adithya-headshot-v4.webp",
 };
 
+// Credited in the footer and in the site’s structured data.
+export const studio = { name: "CodrantLabs", domain: "codrantlabs.in", url: "https://codrantlabs.in/" };
+
 export const college = {
   name: "Amrita Vishwa Vidyapeetham",
   location: "Amritapuri campus · Kollam, Kerala",

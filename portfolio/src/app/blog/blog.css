@@ -32,12 +32,18 @@
   object-fit: cover;
   transition: scale 0.6s var(--curve);
 }
-.field-notes a:hover img {
-  scale: 1.045;
+@media (hover: hover) and (pointer: fine) {
+  .field-notes a:hover img {
+    scale: 1.045;
+  }
 }
-.field-notes a:hover h2,
 .field-notes strong {
   color: #a93b10;
+}
+@media (hover: hover) and (pointer: fine) {
+  .field-notes a:hover h2 {
+    color: #a93b10;
+  }
 }
 .byline,
 .byline strong {
